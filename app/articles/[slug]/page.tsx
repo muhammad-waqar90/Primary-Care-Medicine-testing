@@ -60,6 +60,7 @@ export default function ArticlePage() {
   const [post, setPost] = useState<WPPost | null>(null);
   const [sections, setSections] = useState<Section[]>([]);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
+  const [accentColour, setAccentColour] = useState<string>('#E46159');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -75,6 +76,17 @@ export default function ArticlePage() {
           setSections(parsed);
           if (parsed.length > 0) {
             setExpandedIds(new Set([parsed[0].id]));
+          }
+
+          // Fetch category accent colour
+          if (data[0].categories.length > 0) {
+            const catRes = await fetch(
+              `https://primarycaremedicine.itroadway.com/wp-json/wp/v2/categories/${data[0].categories[0]}`
+            );
+            const catData = await catRes.json();
+            if (catData.acf?.accent_colour) {
+              setAccentColour(catData.acf.accent_colour);
+            }
           }
         }
       } catch (error) {
@@ -164,14 +176,14 @@ export default function ArticlePage() {
             </div>
 
             {/* Article Content Area */}
-            <div className="flex-1">
+            <div className="flex-1" style={{ '--accent-colour': accentColour } as React.CSSProperties}>
               <h1
                 style={{
                   fontFamily: 'var(--font-sans), Inter, sans-serif',
                   fontSize: '75px',
                   fontWeight: 400,
                   lineHeight: '75px',
-                  color: '#E46159',
+                  color: accentColour,
                   marginBottom: '48px',
                 }}
               >

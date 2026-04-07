@@ -182,7 +182,7 @@
 }
 
 .article-content th {
-  background-color: #E46159;
+  background-color: var(--accent-colour, #E46159);
   font-weight: 600;
   color: #FFFFFF;
   border-bottom: none;
@@ -190,7 +190,7 @@
 }
 
 .article-content tbody tr:first-child td {
-  background-color: #E46159;
+  background-color: var(--accent-colour, #E46159);
   font-weight: 600;
   color: #FFFFFF;
   border-bottom: none;
