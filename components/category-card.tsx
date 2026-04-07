@@ -86,8 +86,7 @@ export function CategoryCard({
       <article
         className="relative overflow-hidden"
         style={{
-          width: '100%',
-          maxWidth: '390px',
+          width: '390px',
           height: '289px',
           borderRadius: '12px',
           transition: 'all 300ms ease',
