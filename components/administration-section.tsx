@@ -54,10 +54,11 @@ export function AdministrationSection() {
           <div className="text-[#2F0B9E] text-center">Loading categories...</div>
         ) : (
           <div 
-            className="flex flex-wrap justify-center"
+            className="grid"
             style={{ 
+              gridTemplateColumns: 'repeat(4, 1fr)',
               gap: '20px',
-              maxWidth: '1640px', 
+              maxWidth: '1200px', 
               margin: '0 auto',
             }}
           >
