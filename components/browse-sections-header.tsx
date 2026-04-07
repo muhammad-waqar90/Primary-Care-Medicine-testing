@@ -1,10 +1,28 @@
 export function BrowseSectionsHeader() {
   return (
     <section 
-      className="w-full bg-white"
+      className="w-full bg-white relative overflow-visible"
       style={{ height: '288px' }}
     >
-      <div className="container mx-auto px-4 h-full flex flex-col items-center justify-center">
+      {/* Blurred ellipse overlay */}
+      <div
+        style={{
+          position: 'absolute',
+          top: '-96px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '1120px',
+          height: '191px',
+          borderRadius: '50%',
+          backgroundColor: '#E2E8F2',
+          opacity: 0.5,
+          filter: 'blur(100px)',
+          mixBlendMode: 'darken',
+          pointerEvents: 'none',
+          zIndex: 1,
+        }}
+      />
+      <div className="container mx-auto px-4 h-full flex flex-col items-center justify-center relative" style={{ zIndex: 2 }}>
         <h2 
           className="text-center"
           style={{ 
