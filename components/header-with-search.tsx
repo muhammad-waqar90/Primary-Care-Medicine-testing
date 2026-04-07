@@ -15,7 +15,10 @@ export function HeaderWithSearch() {
 
   return (
     <header className="sticky top-0 z-50 bg-white">
-      <div className="container mx-auto px-6 py-4 flex items-center justify-between">
+      <div 
+        className="mx-auto px-6 py-4 flex items-center justify-between"
+        style={{ maxWidth: '1392px' }}
+      >
         {/* Logo */}
         <Link href="/" className="flex items-center">
           <Image
