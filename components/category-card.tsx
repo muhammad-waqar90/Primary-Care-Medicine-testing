@@ -65,11 +65,14 @@ export function CategoryCard({
   slug,
   accentColor,
   hoverBackgroundColor,
+  compact = false,
 }: CategoryCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const decodedDescription = decodeHtmlEntities(description || '');
   const waveColor = accentColor || '#6914FF';
   const hasCustomHoverBg = !!hoverBackgroundColor;
+  const cardWidth = compact ? '280px' : '390px';
+  const cardHeight = compact ? '240px' : '289px';
   const hoverBgColor = hoverBackgroundColor || '#FFFFFF';
   const hoverTextColor = hasCustomHoverBg ? '#FFFFFF' : '#24076D';
   const hoverDescColor = hasCustomHoverBg ? '#FFFFFF' : '#13043F';
@@ -86,8 +89,8 @@ export function CategoryCard({
       <article
         className="relative overflow-hidden"
         style={{
-          width: '390px',
-          height: '289px',
+          width: cardWidth,
+          height: cardHeight,
           borderRadius: '12px',
           transition: 'all 300ms ease',
         }}

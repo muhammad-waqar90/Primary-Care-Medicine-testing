@@ -57,7 +57,7 @@ export function AdministrationSection() {
             className="flex flex-wrap justify-center"
             style={{ 
               gap: '20px',
-              maxWidth: '1620px', 
+              maxWidth: '1200px', 
               margin: '0 auto',
             }}
           >
@@ -71,6 +71,7 @@ export function AdministrationSection() {
                 accentColor={category.accentColor}
                 hoverBackgroundColor={category.hoverBackgroundColor}
                 group={category.group}
+                compact
               />
             ))}
           </div>

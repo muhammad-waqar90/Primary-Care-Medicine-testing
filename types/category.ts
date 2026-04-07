@@ -32,6 +32,7 @@ export interface CategoryCardProps {
   accentColor: string | null;
   hoverBackgroundColor: string | null;
   group: 'clinical' | 'administration';
+  compact?: boolean;
 }
 
 // Helper function to decode HTML entities
