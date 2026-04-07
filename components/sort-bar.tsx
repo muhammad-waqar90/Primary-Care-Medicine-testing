@@ -123,7 +123,7 @@ export function SortBar({
       </div>
 
       {/* Right side - Pagination - only show if more than 1 page */}
-      {totalPages > 1 && (
+      {(
         <div className="flex items-center" style={{ gap: '24px' }}>
           {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
             // Show pages around current page

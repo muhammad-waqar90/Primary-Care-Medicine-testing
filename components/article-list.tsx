@@ -308,8 +308,8 @@ export function ArticleList({
         </div>
       ))}
 
-      {/* Bottom Pagination Section - only show if more than 1 page */}
-      {totalPages > 1 && (
+      {/* Bottom Pagination Section */}
+      {(
         <div 
           className="flex items-center justify-center"
           style={{ 
