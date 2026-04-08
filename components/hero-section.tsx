@@ -1,18 +1,16 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Search } from 'lucide-react';
 
-interface HeroSectionProps {
-  onSearch?: (query: string) => void;
-}
-
-export function HeroSection({ onSearch }: HeroSectionProps) {
+export function HeroSection() {
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const router = useRouter();
 
   const handleSearch = () => {
-    if (onSearch) {
-      onSearch(searchQuery);
+    if (searchQuery.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
     }
   };
 
