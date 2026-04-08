@@ -35,10 +35,25 @@ export function AdministrationSection() {
 
   return (
     <section 
-      className="w-full bg-white"
+      className="w-full bg-white relative overflow-hidden"
       style={{ minHeight: '532px', paddingBottom: '48px' }}
     >
-      <div className="container mx-auto px-4">
+      {/* Background shape */}
+      <img
+        src="/images/admin-bg-shape.svg"
+        alt=""
+        style={{
+          position: 'absolute',
+          top: '-50%',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '1417px',
+          height: '1417px',
+          pointerEvents: 'none',
+          opacity: 0.5,
+        }}
+      />
+      <div className="container mx-auto px-4 relative" style={{ zIndex: 1 }}>
         <h2 
           className="text-center pt-12 pb-8"
           style={{ 
