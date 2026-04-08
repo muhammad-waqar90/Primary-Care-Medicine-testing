@@ -90,13 +90,13 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
               {/* Search button - 185px x 73px, #6914FF, 141px radius */}
               <button
                 onClick={handleSearch}
-                className="flex items-center justify-center gap-2 font-normal hover:opacity-90 transition-opacity"
+                className="flex items-center justify-center gap-2 font-semibold hover:opacity-90 transition-opacity"
                 style={{
                   width: '185px',
                   height: '73px',
                   backgroundColor: '#6914FF',
                   color: '#FFFFFF',
-                  fontSize: '20px',
+                  fontSize: '30px',
                   fontFamily: 'inherit',
                   borderRadius: '141px',
                 }}
