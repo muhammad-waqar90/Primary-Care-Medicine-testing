@@ -75,7 +75,7 @@
 }
 
 @theme inline {
-  --font-sans: 'Agenda', var(--font-sans), 'Geist', 'Geist Fallback';
+  --font-sans: var(--font-sans), 'Geist', 'Geist Fallback';
   --font-mono: var(--font-mono), 'Geist Mono', 'Geist Mono Fallback';
   --font-serif: var(--font-serif), 'Playfair Display', Georgia, serif;
   --color-background: var(--background);
@@ -122,7 +122,6 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Agenda', Inter, sans-serif;
   }
 }
 
