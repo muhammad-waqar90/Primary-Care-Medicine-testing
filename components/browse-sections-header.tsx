@@ -4,31 +4,17 @@ export function BrowseSectionsHeader() {
       className="w-full relative"
       style={{ height: '288px', background: '#FFFFFF' }}
     >
-      {/* Blurred ellipse overlay - mimics Figma layer blur */}
+      {/* Blurred ellipse overlay */}
       <div
         style={{
           position: 'absolute',
-          top: '-120px',
+          top: '-80px',
           left: '50%',
           transform: 'translateX(-50%)',
           width: '1400px',
-          height: '240px',
+          height: '280px',
           borderRadius: '50%',
-          background: 'radial-gradient(ellipse at center, rgba(200, 200, 220, 0.5) 0%, rgba(255,255,255,0) 70%)',
-          pointerEvents: 'none',
-          zIndex: 1,
-        }}
-      />
-      {/* Additional soft gradient for smooth transition */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '-60px',
-          left: 0,
-          right: 0,
-          height: '120px',
-          background: 'linear-gradient(to bottom, rgba(226, 232, 242, 0.6) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%)',
-          filter: 'blur(30px)',
+          background: 'radial-gradient(ellipse at center, rgba(180, 185, 210, 0.85) 0%, rgba(200, 205, 225, 0.5) 40%, rgba(255,255,255,0) 70%)',
           pointerEvents: 'none',
           zIndex: 1,
         }}
