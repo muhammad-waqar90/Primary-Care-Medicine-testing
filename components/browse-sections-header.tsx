@@ -39,7 +39,7 @@ export function BrowseSectionsHeader() {
             fontSize: '19px',
             color: '#13043F',
             fontWeight: 400,
-            lineHeight: 1.5,
+            lineHeight: 'normal',
           }}
         >
           Explore key areas of primary care with clear, organised sections designed to
