@@ -44,7 +44,7 @@ export function AdministrationSection() {
         alt=""
         style={{
           position: 'absolute',
-          top: '-70%',
+          top: '-85%',
           left: '50%',
           transform: 'translateX(-50%)',
           width: '1417px',
