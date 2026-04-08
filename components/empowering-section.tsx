@@ -6,7 +6,7 @@ export function EmpoweringSection() {
       className="w-full bg-white"
       style={{ height: '529px' }}
     >
-      <div className="container mx-auto px-4 h-full flex items-center">
+      <div className="mx-auto px-4 h-full flex items-center" style={{ maxWidth: '1392px' }}>
         <div className="flex items-center gap-12 w-full">
           {/* Left column - Image */}
           <div className="flex-shrink-0">
