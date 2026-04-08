@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
+import DOMPurify from 'dompurify';
 import { HeaderWithSearch } from '@/components/header-with-search';
 import { TableOfContentsSidebar } from '@/components/table-of-contents-sidebar';
 import { ArticleCategorySidebar } from '@/components/article-category-sidebar';
@@ -12,6 +13,16 @@ interface WPPost {
   title: { rendered: string };
   content: { rendered: string };
   categories: number[];
+}
+
+// Sanitise HTML content from WordPress to prevent XSS
+function sanitiseHtml(html: string): string {
+  if (typeof window === 'undefined') return html;
+  return DOMPurify.sanitize(html, {
+    ADD_TAGS: ['iframe'],
+    ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'scrolling', 'target', 'loading'],
+    ALLOWED_URI_REGEXP: /^(?:(?:https?|mailto):|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i,
+  });
 }
 
 interface SubHeading {
@@ -261,7 +272,7 @@ export default function ArticlePage() {
                           lineHeight: '1.7',
                           color: '#13043F',
                         }}
-                        dangerouslySetInnerHTML={{ __html: section.content }}
+                        dangerouslySetInnerHTML={{ __html: sanitiseHtml(section.content) }}
                       />
                     )}
                   </div>

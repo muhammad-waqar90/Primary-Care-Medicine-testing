@@ -4,11 +4,34 @@ import { useState } from "react";
 
 export function NewsletterSection() {
   const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle newsletter subscription
-    console.log("Subscribing:", email);
+
+    // Honeypot check
+    if (honeypot) return;
+
+    if (!email.trim()) {
+      setError("Email is required");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError("Please enter a valid email address");
+      return;
+    }
+
+    setError("");
+    setSubmitStatus('submitting');
+
+    // TODO: Wire to newsletter service (e.g., Mailchimp, ConvertKit)
+    setTimeout(() => {
+      setSubmitStatus('success');
+      setEmail("");
+    }, 1000);
   };
 
   return (
@@ -33,25 +56,48 @@ export function NewsletterSection() {
           Never miss an update, subscribe to our newsletter.
         </h2>
 
-        <form onSubmit={handleSubmit} className="flex items-center gap-6">
+        <form onSubmit={handleSubmit} className="flex items-center gap-6" noValidate>
+          {/* Honeypot */}
           <input
-            type="email"
-            placeholder="Enter you email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="bg-transparent text-white placeholder-white/80 outline-none border-b border-white pb-2"
-            style={{
-              fontFamily: 'inherit',
-              fontSize: "19px",
-              fontWeight: 400,
-              width: "400px",
-            }}
+            type="text"
+            name="website"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            style={{ display: 'none' }}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
           />
+          <div className="flex flex-col">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => { setEmail(e.target.value); if (error) setError(""); }}
+              required
+              aria-label="Email address"
+              aria-invalid={!!error}
+              className="bg-transparent text-white placeholder-white/80 outline-none border-b border-white pb-2"
+              style={{
+                fontFamily: 'inherit',
+                fontSize: "19px",
+                fontWeight: 400,
+                width: "400px",
+              }}
+            />
+            {error && (
+              <p style={{ color: '#EFBC4B', fontSize: '13px', marginTop: '4px' }}>{error}</p>
+            )}
+            {submitStatus === 'success' && (
+              <p style={{ color: '#00AF9A', fontSize: '13px', marginTop: '4px' }}>Subscribed successfully!</p>
+            )}
+          </div>
           <button
             type="submit"
+            disabled={submitStatus === 'submitting'}
             className="text-white flex items-center justify-center shrink-0"
             style={{
-              backgroundColor: "#6914FF",
+              backgroundColor: submitStatus === 'submitting' ? '#9CA3AF' : "#6914FF",
               fontFamily: 'inherit',
               fontSize: "19px",
               fontWeight: 600,

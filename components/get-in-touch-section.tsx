@@ -9,20 +9,63 @@ export function GetInTouchSection() {
     email: "",
     message: "",
   });
+  const [honeypot, setHoneypot] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+
+  const validateForm = (): boolean => {
+    const newErrors: Record<string, string> = {};
+
+    if (!formData.fullName.trim()) {
+      newErrors.fullName = "Full name is required";
+    } else if (formData.fullName.trim().length < 2) {
+      newErrors.fullName = "Full name must be at least 2 characters";
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = "Please enter a valid email address";
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = "Message is required";
+    } else if (formData.message.trim().length < 10) {
+      newErrors.message = "Message must be at least 10 characters";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log("Form submitted:", formData);
+
+    // Honeypot check — bots fill this hidden field
+    if (honeypot) return;
+
+    if (!validateForm()) return;
+
+    setSubmitStatus('submitting');
+
+    // TODO: Wire to backend endpoint (e.g., Formspree, SendGrid, or custom API)
+    // For now, simulate submission
+    setTimeout(() => {
+      setSubmitStatus('success');
+      setFormData({ fullName: "", email: "", message: "" });
+      setErrors({});
+    }, 1000);
   };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+    // Clear error on change
+    if (errors[name]) {
+      setErrors({ ...errors, [name]: "" });
+    }
   };
 
   return (
@@ -132,7 +175,19 @@ export function GetInTouchSection() {
               Contact Us
             </h3>
 
-            <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-8" noValidate>
+              {/* Honeypot — hidden from users, catches bots */}
+              <input
+                type="text"
+                name="website"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                style={{ display: 'none' }}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+
               {/* Full Name Field */}
               <div>
                 <input
@@ -141,14 +196,21 @@ export function GetInTouchSection() {
                   placeholder="Full Name"
                   value={formData.fullName}
                   onChange={handleChange}
+                  required
+                  minLength={2}
+                  aria-label="Full Name"
+                  aria-invalid={!!errors.fullName}
                   className="w-full bg-transparent font-sans outline-none"
                   style={{
                     fontSize: "19px",
                     color: "#13043F",
-                    borderBottom: "1px solid #13043F",
+                    borderBottom: errors.fullName ? "2px solid #E46159" : "1px solid #13043F",
                     paddingBottom: "12px",
                   }}
                 />
+                {errors.fullName && (
+                  <p style={{ color: '#E46159', fontSize: '13px', marginTop: '4px' }}>{errors.fullName}</p>
+                )}
               </div>
 
               {/* Email Field */}
@@ -159,14 +221,20 @@ export function GetInTouchSection() {
                   placeholder="Email"
                   value={formData.email}
                   onChange={handleChange}
+                  required
+                  aria-label="Email"
+                  aria-invalid={!!errors.email}
                   className="w-full bg-transparent font-sans outline-none"
                   style={{
                     fontSize: "19px",
                     color: "#13043F",
-                    borderBottom: "1px solid #13043F",
+                    borderBottom: errors.email ? "2px solid #E46159" : "1px solid #13043F",
                     paddingBottom: "12px",
                   }}
                 />
+                {errors.email && (
+                  <p style={{ color: '#E46159', fontSize: '13px', marginTop: '4px' }}>{errors.email}</p>
+                )}
               </div>
 
               {/* Message Field */}
@@ -176,24 +244,39 @@ export function GetInTouchSection() {
                   placeholder="Message"
                   value={formData.message}
                   onChange={handleChange}
+                  required
+                  minLength={10}
                   rows={4}
+                  aria-label="Message"
+                  aria-invalid={!!errors.message}
                   className="w-full bg-transparent font-sans outline-none resize-none"
                   style={{
                     fontSize: "19px",
                     color: "#13043F",
-                    borderBottom: "1px solid #13043F",
+                    borderBottom: errors.message ? "2px solid #E46159" : "1px solid #13043F",
                     paddingBottom: "12px",
                   }}
                 />
+                {errors.message && (
+                  <p style={{ color: '#E46159', fontSize: '13px', marginTop: '4px' }}>{errors.message}</p>
+                )}
               </div>
+
+              {/* Success Message */}
+              {submitStatus === 'success' && (
+                <p style={{ color: '#00AF9A', fontSize: '16px', fontWeight: 600 }}>
+                  Thank you! Your message has been sent.
+                </p>
+              )}
 
               {/* Send Message Button */}
               <div className="mt-4">
                 <button
                   type="submit"
+                  disabled={submitStatus === 'submitting'}
                   className="text-white font-sans flex items-center justify-center"
                   style={{
-                    backgroundColor: "#6914FF",
+                    backgroundColor: submitStatus === 'submitting' ? '#9CA3AF' : "#6914FF",
                     fontSize: "19px",
                     fontWeight: 600,
                     width: "187px",
