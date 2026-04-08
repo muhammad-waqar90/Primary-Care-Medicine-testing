@@ -21,7 +21,7 @@ export function NewsletterSection() {
         backgroundPosition: "center",
       }}
     >
-      <div className="container mx-auto px-4 h-full flex flex-col justify-center">
+      <div className="mx-auto px-4 h-full flex flex-col justify-center" style={{ maxWidth: '1392px' }}>
         <h2
           className="text-white mb-6"
           style={{

@@ -32,7 +32,7 @@ export function GetInTouchSection() {
     >
       <div
         className="container mx-auto px-4 h-full flex items-center"
-        style={{ maxWidth: "1280px" }}
+        style={{ maxWidth: "1392px" }}
       >
         <div className="flex items-center justify-between w-full gap-12">
           {/* Left Column - Text and Social Icons */}
