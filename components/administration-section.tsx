@@ -57,7 +57,7 @@ export function AdministrationSection() {
         <h2 
           className="text-center pt-12 pb-8"
           style={{ 
-            fontFamily: '"Agenda", Inter, sans-serif',
+            fontFamily: 'inherit',
             fontSize: '55px',
             color: '#2F0B9E'
           }}

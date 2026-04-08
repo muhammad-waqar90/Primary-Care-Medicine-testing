@@ -42,7 +42,7 @@ export function ClinicalSection() {
         <h2 
           className="text-center pt-12 pb-8"
           style={{ 
-            fontFamily: '"Agenda", Inter, sans-serif',
+            fontFamily: 'inherit',
             fontSize: '55px',
             color: '#FFFFFF'
           }}

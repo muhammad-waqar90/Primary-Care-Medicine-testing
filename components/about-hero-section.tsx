@@ -22,7 +22,7 @@ export function AboutHeroSection() {
                 fontSize: '75px',
                 lineHeight: '70px',
                 color: '#24076D',
-                fontFamily: 'Inter, system-ui, sans-serif',
+                fontFamily: 'inherit',
               }}
             >
               About Us
@@ -34,7 +34,7 @@ export function AboutHeroSection() {
               style={{
                 fontSize: '19px',
                 color: '#13043F',
-                fontFamily: 'Inter, system-ui, sans-serif',
+                fontFamily: 'inherit',
                 maxWidth: '550px',
               }}
             >

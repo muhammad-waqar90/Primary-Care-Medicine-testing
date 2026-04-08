@@ -55,7 +55,7 @@ export function HeaderWithSearch() {
               height: '44px',
               paddingLeft: '20px',
               paddingRight: '10px',
-              fontFamily: 'var(--font-sans), Inter, sans-serif',
+              fontFamily: 'inherit',
               fontSize: '18px',
               color: '#3B3B47',
             }}
@@ -70,7 +70,7 @@ export function HeaderWithSearch() {
               borderRadius: '100px',
               fontSize: '19px',
               fontWeight: 600,
-              fontFamily: 'var(--font-sans), Inter, sans-serif',
+              fontFamily: 'inherit',
             }}
           >
             Search

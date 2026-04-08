@@ -125,7 +125,7 @@ export function CategoryCard({
           >
             <h3 
               style={{
-                fontFamily: 'var(--font-sans), Inter, sans-serif',
+                fontFamily: 'inherit',
                 fontSize: '25px',
                 lineHeight: '28px',
                 fontWeight: 400,
@@ -143,7 +143,7 @@ export function CategoryCard({
                 height: '35px',
                 backgroundColor: '#24076D',
                 borderRadius: '100px',
-                fontFamily: 'var(--font-sans), Inter, sans-serif',
+                fontFamily: 'inherit',
                 fontSize: '14px',
                 fontWeight: 600,
                 color: '#FFFFFF',
@@ -174,7 +174,7 @@ export function CategoryCard({
           >
             <h3 
               style={{
-                fontFamily: 'var(--font-sans), Inter, sans-serif',
+                fontFamily: 'inherit',
                 fontSize: '25px',
                 lineHeight: '28px',
                 fontWeight: 400,
@@ -188,7 +188,7 @@ export function CategoryCard({
             {decodedDescription && (
               <p
                 style={{
-                  fontFamily: 'var(--font-sans), Inter, sans-serif',
+                  fontFamily: 'inherit',
                   fontSize: '14px',
                   lineHeight: '20px',
                   fontWeight: 400,
@@ -208,7 +208,7 @@ export function CategoryCard({
                 height: '35px',
                 backgroundColor: hoverBtnBgColor,
                 borderRadius: '100px',
-                fontFamily: 'var(--font-sans), Inter, sans-serif',
+                fontFamily: 'inherit',
                 fontSize: '14px',
                 fontWeight: 600,
                 color: hoverBtnTextColor,

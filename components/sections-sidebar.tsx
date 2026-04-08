@@ -117,7 +117,7 @@ export function SectionsSidebar({
       {/* Heading */}
       <h3
         style={{
-          fontFamily: 'var(--font-sans), Inter, sans-serif',
+          fontFamily: 'inherit',
           fontSize: '25px',
           fontWeight: 600,
           color: '#13043F',
@@ -141,7 +141,7 @@ export function SectionsSidebar({
                 onMouseLeave={() => setHoveredSlug(null)}
                 className="text-left w-full transition-colors duration-200"
                 style={{
-                  fontFamily: 'var(--font-sans), Inter, sans-serif',
+                  fontFamily: 'inherit',
                   fontSize: '19px',
                   fontWeight: section.slug === activeSlug ? 600 : 400,
                   color: getTextColor(section),

@@ -55,7 +55,7 @@ export function SortBar({
       <div className="flex items-center gap-4">
         <span
           style={{
-            fontFamily: 'var(--font-sans), Inter, sans-serif',
+            fontFamily: 'inherit',
             fontSize: '18px',
             fontWeight: 600,
             color: '#13043F',
@@ -77,7 +77,7 @@ export function SortBar({
               border: '1px solid #E5E5E5',
               paddingLeft: '16px',
               paddingRight: '16px',
-              fontFamily: 'var(--font-sans), Inter, sans-serif',
+              fontFamily: 'inherit',
               fontSize: '18px',
               color: '#3B3B47',
             }}
@@ -108,7 +108,7 @@ export function SortBar({
                   onClick={() => handleSortChange(option)}
                   className="w-full text-left px-4 py-2 hover:bg-gray-50"
                   style={{
-                    fontFamily: 'var(--font-sans), Inter, sans-serif',
+                    fontFamily: 'inherit',
                     fontSize: '18px',
                     color: '#3B3B47',
                     fontWeight: option === sortBy ? 600 : 400,
@@ -139,7 +139,7 @@ export function SortBar({
               type="button"
               onClick={() => handlePageChange(page)}
               style={{
-                fontFamily: 'var(--font-sans), Inter, sans-serif',
+                fontFamily: 'inherit',
                 fontSize: '18px',
                 fontWeight: page === currentPage ? 600 : 400,
                 color: '#13043F',
@@ -154,7 +154,7 @@ export function SortBar({
               type="button"
               onClick={() => handlePageChange(currentPage + 1)}
               style={{
-                fontFamily: 'var(--font-sans), Inter, sans-serif',
+                fontFamily: 'inherit',
                 fontSize: '18px',
                 fontWeight: 400,
                 color: '#13043F',

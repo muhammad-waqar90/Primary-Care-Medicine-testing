@@ -54,7 +54,7 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
                 fontSize: '75px',
                 lineHeight: '70px',
                 color: '#24076D',
-                fontFamily: 'Inter, system-ui, sans-serif',
+                fontFamily: 'inherit',
               }}
             >
               Trusted learning.
@@ -81,7 +81,7 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
                 className="flex-1 bg-transparent border-0 pl-8 pr-4 focus:outline-none placeholder:text-[#8D8D9E]"
                 style={{
                   fontSize: '20px',
-                  fontFamily: 'Inter, system-ui, sans-serif',
+                  fontFamily: 'inherit',
                   color: '#13043F',
                   borderRadius: '140px 0 0 140px',
                 }}
@@ -97,7 +97,7 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
                   backgroundColor: '#6914FF',
                   color: '#FFFFFF',
                   fontSize: '20px',
-                  fontFamily: 'Inter, system-ui, sans-serif',
+                  fontFamily: 'inherit',
                   borderRadius: '141px',
                 }}
               >
@@ -112,7 +112,7 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
               style={{
                 fontSize: '19px',
                 color: '#13043F',
-                fontFamily: 'Inter, system-ui, sans-serif',
+                fontFamily: 'inherit',
                 maxWidth: '500px',
               }}
             >

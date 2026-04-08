@@ -25,7 +25,7 @@ export function NewsletterSection() {
         <h2
           className="text-white mb-6"
           style={{
-            fontFamily: "'Agenda', 'Inter', sans-serif",
+            fontFamily: 'inherit',
             fontSize: "30px",
             fontWeight: 400,
           }}
@@ -41,7 +41,7 @@ export function NewsletterSection() {
             onChange={(e) => setEmail(e.target.value)}
             className="bg-transparent text-white placeholder-white/80 outline-none border-b border-white pb-2"
             style={{
-              fontFamily: "'Agenda', 'Inter', sans-serif",
+              fontFamily: 'inherit',
               fontSize: "19px",
               fontWeight: 400,
               width: "400px",
@@ -52,7 +52,7 @@ export function NewsletterSection() {
             className="text-white flex items-center justify-center shrink-0"
             style={{
               backgroundColor: "#6914FF",
-              fontFamily: "'Agenda', 'Inter', sans-serif",
+              fontFamily: 'inherit',
               fontSize: "19px",
               fontWeight: 600,
               width: "121px",

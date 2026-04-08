@@ -25,7 +25,7 @@ function ArticleSection({ title, isExpanded, onToggle, children }: ArticleSectio
       >
         <h2
           style={{
-            fontFamily: 'var(--font-sans), Inter, sans-serif',
+            fontFamily: 'inherit',
             fontSize: '30px',
             fontWeight: 400,
             color: '#13043F',
@@ -129,7 +129,7 @@ export function ArticleBody() {
       >
         <p
           style={{
-            fontFamily: 'var(--font-sans), Inter, sans-serif',
+            fontFamily: 'inherit',
             fontSize: '19px',
             fontWeight: 400,
             color: '#13043F',
@@ -184,7 +184,7 @@ export function ArticleBody() {
       >
         <p
           style={{
-            fontFamily: 'var(--font-sans), Inter, sans-serif',
+            fontFamily: 'inherit',
             fontSize: '19px',
             fontWeight: 400,
             color: '#13043F',
@@ -214,7 +214,7 @@ export function ArticleBody() {
                 <th
                   key={index}
                   style={{
-                    fontFamily: 'var(--font-sans), Inter, sans-serif',
+                    fontFamily: 'inherit',
                     fontSize: '19px',
                     fontWeight: 600,
                     color: '#FFFFFF',
@@ -235,7 +235,7 @@ export function ArticleBody() {
                   <td
                     key={cellIndex}
                     style={{
-                      fontFamily: 'var(--font-sans), Inter, sans-serif',
+                      fontFamily: 'inherit',
                       fontSize: '14px',
                       fontWeight: 400,
                       color: '#13043F',
@@ -272,7 +272,7 @@ export function ArticleBody() {
             height: '46px',
             backgroundColor: '#24076D',
             borderRadius: '100px',
-            fontFamily: 'var(--font-sans), Inter, sans-serif',
+            fontFamily: 'inherit',
             fontSize: '19px',
             color: '#FFFFFF',
           }}
@@ -301,7 +301,7 @@ export function ArticleBody() {
             height: '46px',
             backgroundColor: '#24076D',
             borderRadius: '100px',
-            fontFamily: 'var(--font-sans), Inter, sans-serif',
+            fontFamily: 'inherit',
             fontSize: '19px',
             color: '#FFFFFF',
           }}

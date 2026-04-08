@@ -39,7 +39,7 @@ export function ArticleCategorySidebar({
       {/* Category Heading */}
       <h2
         style={{
-          fontFamily: 'var(--font-sans), Inter, sans-serif',
+          fontFamily: 'inherit',
           fontSize: '25px',
           fontWeight: 600,
           lineHeight: '28px',
@@ -85,7 +85,7 @@ export function ArticleCategorySidebar({
                 type="button"
                 className="text-left"
                 style={{
-                  fontFamily: 'var(--font-sans), Inter, sans-serif',
+                  fontFamily: 'inherit',
                   fontSize: '19px',
                   fontWeight: isSelected ? 600 : 400,
                   color: '#13043F',

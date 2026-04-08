@@ -81,7 +81,7 @@ export function CategoryHeroSection({
             <div style={{ paddingLeft: '180px', maxWidth: '70%' }}>
               <h1
                 style={{
-                  fontFamily: 'var(--font-sans), Inter, sans-serif',
+                  fontFamily: 'inherit',
                   fontSize: '75px',
                   fontWeight: 400,
                   lineHeight: '70px',

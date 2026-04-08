@@ -23,7 +23,7 @@ export function BrowseSectionsHeader() {
         <h2 
           className="text-center"
           style={{ 
-            fontFamily: 'Agenda, Inter, sans-serif',
+            fontFamily: 'inherit',
             fontSize: '55px',
             color: '#24076D',
             fontWeight: 400,
@@ -35,7 +35,7 @@ export function BrowseSectionsHeader() {
         <p 
           className="text-center max-w-2xl mt-4"
           style={{ 
-            fontFamily: 'Agenda, Inter, sans-serif',
+            fontFamily: 'inherit',
             fontSize: '19px',
             color: '#13043F',
             fontWeight: 400,

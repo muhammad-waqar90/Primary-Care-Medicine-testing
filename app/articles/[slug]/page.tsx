@@ -128,7 +128,7 @@ export default function ArticlePage() {
       <div className="min-h-screen flex flex-col">
         <HeaderWithSearch />
         <main className="flex-1 flex items-center justify-center">
-          <p style={{ fontFamily: 'var(--font-sans), Inter, sans-serif', fontSize: '16px', color: '#13043F' }}>
+          <p style={{ fontFamily: 'inherit', fontSize: '16px', color: '#13043F' }}>
             Loading article...
           </p>
         </main>
@@ -142,7 +142,7 @@ export default function ArticlePage() {
       <div className="min-h-screen flex flex-col">
         <HeaderWithSearch />
         <main className="flex-1 flex items-center justify-center">
-          <p style={{ fontFamily: 'var(--font-sans), Inter, sans-serif', fontSize: '16px', color: '#13043F' }}>
+          <p style={{ fontFamily: 'inherit', fontSize: '16px', color: '#13043F' }}>
             Article not found
           </p>
         </main>
@@ -179,7 +179,7 @@ export default function ArticlePage() {
             <div className="flex-1" style={{ '--accent-colour': accentColour } as React.CSSProperties}>
               <h1
                 style={{
-                  fontFamily: 'var(--font-sans), Inter, sans-serif',
+                  fontFamily: 'inherit',
                   fontSize: '75px',
                   fontWeight: 400,
                   lineHeight: '75px',
@@ -207,7 +207,7 @@ export default function ArticlePage() {
                     >
                       <span
                         style={{
-                          fontFamily: 'var(--font-sans), Inter, sans-serif',
+                          fontFamily: 'inherit',
                           fontSize: '19px',
                           fontWeight: 600,
                           color: '#24076D',
@@ -234,7 +234,7 @@ export default function ArticlePage() {
                         className="article-content"
                         style={{
                           paddingBottom: '24px',
-                          fontFamily: 'var(--font-sans), Inter, sans-serif',
+                          fontFamily: 'inherit',
                           fontSize: '16px',
                           lineHeight: '1.7',
                           color: '#13043F',

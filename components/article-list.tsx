@@ -201,7 +201,7 @@ export function ArticleList({
       <div className="flex flex-col items-center justify-center py-12">
         <p
           style={{
-            fontFamily: 'var(--font-sans), Inter, sans-serif',
+            fontFamily: 'inherit',
             fontSize: '16px',
             color: '#13043F',
           }}
@@ -218,7 +218,7 @@ export function ArticleList({
       <div className="flex flex-col items-center justify-center py-12">
         <p
           style={{
-            fontFamily: 'var(--font-sans), Inter, sans-serif',
+            fontFamily: 'inherit',
             fontSize: '16px',
             color: '#13043F',
           }}
@@ -243,7 +243,7 @@ export function ArticleList({
               <Link
                 href={`/articles/${article.slug}`}
                 style={{
-                  fontFamily: 'var(--font-sans), Inter, sans-serif',
+                  fontFamily: 'inherit',
                   fontSize: '19px',
                   fontWeight: 600,
                   color: '#24076D',
@@ -263,7 +263,7 @@ export function ArticleList({
                   {/* Published Date */}
                   <p
                     style={{
-                      fontFamily: 'var(--font-sans), Inter, sans-serif',
+                      fontFamily: 'inherit',
                       fontSize: '14px',
                       color: '#13043F',
                       marginBottom: '12px',
@@ -275,7 +275,7 @@ export function ArticleList({
                   {/* Extract */}
                   <p
                     style={{
-                      fontFamily: 'var(--font-sans), Inter, sans-serif',
+                      fontFamily: 'inherit',
                       fontSize: '14px',
                       color: '#13043F',
                       lineHeight: '1.6',
@@ -295,7 +295,7 @@ export function ArticleList({
               style={{
                 width: '24px',
                 height: '24px',
-                fontFamily: 'var(--font-sans), Inter, sans-serif',
+                fontFamily: 'inherit',
                 fontSize: '24px',
                 color: '#13043F',
                 fontWeight: 300,
@@ -329,7 +329,7 @@ export function ArticleList({
               height: '46px',
               backgroundColor: currentPage === 1 ? '#9CA3AF' : '#24076D',
               borderRadius: '100px',
-              fontFamily: 'var(--font-sans), Inter, sans-serif',
+              fontFamily: 'inherit',
               fontSize: '19px',
               color: '#FFFFFF',
               cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
@@ -358,7 +358,7 @@ export function ArticleList({
                 type="button"
                 onClick={() => goToPage(page)}
                 style={{
-                  fontFamily: 'var(--font-sans), Inter, sans-serif',
+                  fontFamily: 'inherit',
                   fontSize: '18px',
                   fontWeight: page === currentPage ? 600 : 400,
                   color: '#13043F',
@@ -381,7 +381,7 @@ export function ArticleList({
               height: '46px',
               backgroundColor: currentPage === totalPages ? '#9CA3AF' : '#24076D',
               borderRadius: '100px',
-              fontFamily: 'var(--font-sans), Inter, sans-serif',
+              fontFamily: 'inherit',
               fontSize: '19px',
               color: '#FFFFFF',
               cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',

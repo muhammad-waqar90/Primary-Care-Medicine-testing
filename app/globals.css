@@ -75,7 +75,7 @@
 }
 
 @theme inline {
-  --font-sans: 'Schibsted Grotesk', var(--font-sans), 'Geist', 'Geist Fallback';
+  --font-sans: 'Schibsted Grotesk', 'Geist', 'Geist Fallback', sans-serif;
   --font-mono: var(--font-mono), 'Geist Mono', 'Geist Mono Fallback';
   --font-serif: var(--font-serif), 'Playfair Display', Georgia, serif;
   --color-background: var(--background);

@@ -24,7 +24,7 @@ export function Footer() {
         {/* Centre: Links and Copyright */}
         <div 
           className="flex flex-col items-center gap-2"
-          style={{ fontFamily: "'Agenda', Inter, sans-serif" }}
+          style={{ fontFamily: 'inherit' }}
         >
           <nav className="flex items-center gap-2 text-[14px] font-medium text-white">
             <Link
@@ -56,7 +56,7 @@ export function Footer() {
         {/* Right: Follow Us and Social Icons */}
         <div 
           className="flex items-center gap-4"
-          style={{ fontFamily: "'Agenda', Inter, sans-serif" }}
+          style={{ fontFamily: 'inherit' }}
         >
           <span className="text-[14px] font-medium text-white">Follow Us</span>
           <div className="flex items-center gap-3">

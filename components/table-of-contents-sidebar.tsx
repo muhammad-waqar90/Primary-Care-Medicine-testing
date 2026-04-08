@@ -22,7 +22,7 @@ export function TableOfContentsSidebar({ sections = [], onSectionClick }: TableO
     >
       <h2
         style={{
-          fontFamily: 'var(--font-sans), Inter, sans-serif',
+          fontFamily: 'inherit',
           fontSize: '24px',
           fontWeight: 600,
           color: '#FFFFFF',
@@ -33,7 +33,7 @@ export function TableOfContentsSidebar({ sections = [], onSectionClick }: TableO
       </h2>
 
       {sections.length === 0 ? (
-        <p style={{ fontFamily: 'var(--font-sans), Inter, sans-serif', fontSize: '14px', color: 'rgba(255,255,255,0.6)' }}>
+        <p style={{ fontFamily: 'inherit', fontSize: '14px', color: 'rgba(255,255,255,0.6)' }}>
           No sections available
         </p>
       ) : (
@@ -44,7 +44,7 @@ export function TableOfContentsSidebar({ sections = [], onSectionClick }: TableO
                 type="button"
                 onClick={() => onSectionClick?.(section.id)}
                 style={{
-                  fontFamily: 'var(--font-sans), Inter, sans-serif',
+                  fontFamily: 'inherit',
                   fontSize: '15px',
                   fontWeight: 600,
                   color: '#FFFFFF',
