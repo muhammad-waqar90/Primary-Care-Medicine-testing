@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, Playfair_Display } from 'next/font/google'
+import { Schibsted_Grotesk, Geist_Mono, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const _geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
+const schibsted = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans', weight: ['400', '500', '600', '700', '800', '900'] });
 const _geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' });
 const _playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-serif' });
 
@@ -37,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${_geist.variable} ${_geistMono.variable} ${_playfair.variable} font-sans antialiased`}>
+      <body className={`${schibsted.variable} ${schibsted.className} ${_geistMono.variable} ${_playfair.variable} antialiased`}>
         {children}
         <Analytics />
       </body>
