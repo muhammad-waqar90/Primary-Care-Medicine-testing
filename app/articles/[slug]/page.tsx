@@ -186,7 +186,7 @@ export default function ArticlePage() {
         <div className="flex justify-center px-4 py-8">
           <div
             className="flex gap-12"
-            style={{ width: '1242px', maxWidth: '100%' }}
+            style={{ width: '1392px', maxWidth: '100%' }}
           >
             {/* Left Sidebars Column */}
             <div className="flex flex-col gap-6" style={{ minWidth: '280px', maxWidth: '320px' }}>
