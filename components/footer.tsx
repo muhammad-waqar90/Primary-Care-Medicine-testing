@@ -26,7 +26,7 @@ export function Footer() {
           className="flex flex-col items-center gap-2"
           style={{ fontFamily: 'inherit' }}
         >
-          <nav className="flex items-center gap-2 text-[14px] font-medium text-white">
+          <nav className="flex items-center gap-6 text-[14px] font-medium text-white">
             <Link
               href="/terms"
               className="hover:opacity-80 transition-opacity"
@@ -49,7 +49,7 @@ export function Footer() {
             </Link>
           </nav>
           <p className="text-[14px] font-medium text-white">
-            © 2026 Itroadway. All rights reserved.
+            © 2026 ITRoadway. All rights reserved.
           </p>
         </div>
 
