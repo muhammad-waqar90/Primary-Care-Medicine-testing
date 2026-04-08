@@ -7,7 +7,7 @@ export function Footer() {
       className="w-full bg-[#24076D]"
       style={{ height: '224px' }}
     >
-      <div className="container mx-auto px-4 h-full flex items-center justify-between">
+      <div className="mx-auto px-4 h-full flex items-center justify-between" style={{ maxWidth: '1392px' }}>
         {/* Left: Logo */}
         <div className="flex-shrink-0">
           <Link href="/">
