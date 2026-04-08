@@ -36,11 +36,10 @@ export function GetInTouchSection() {
         alt=""
         style={{
           position: 'absolute',
-          bottom: '0',
-          left: '50%',
+          bottom: '-30%',
+          left: '10%',
           transform: 'translateX(-50%)',
-          width: '100%',
-          maxWidth: '1400px',
+          width: '1400px',
           pointerEvents: 'none',
           opacity: 0.6,
         }}
