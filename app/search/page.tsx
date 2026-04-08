@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { HeaderWithSearch } from '@/components/header-with-search';
 import { Footer } from '@/components/footer';
+import { ErrorBoundary } from '@/components/error-boundary';
 import { searchPosts, WPPost } from '@/services/wordpress';
 import { decodeHtmlEntities, stripHtmlTags, formatDate } from '@/lib/utils';
 
@@ -102,8 +103,10 @@ function SearchContent() {
 
 export default function SearchPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
-      <SearchContent />
-    </Suspense>
+    <ErrorBoundary>
+      <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+        <SearchContent />
+      </Suspense>
+    </ErrorBoundary>
   );
 }

@@ -8,6 +8,7 @@ import { SortBar } from '@/components/sort-bar';
 import { SectionsSidebar } from '@/components/sections-sidebar';
 import { ArticleList } from '@/components/article-list';
 import { Footer } from '@/components/footer';
+import { ErrorBoundary } from '@/components/error-boundary';
 import { fetchCategories as fetchWPCategories, WPCategory } from '@/services/wordpress';
 import { decodeHtmlEntities } from '@/lib/utils';
 
@@ -114,20 +115,24 @@ function ContentsPageContent() {
             {/* Two Column Layout - 46px below sort bar */}
             <div className="flex gap-8" style={{ marginTop: '46px' }}>
               {/* Sections Sidebar */}
-              <SectionsSidebar 
-                selectedSlug={selectedSlug}
-                onSectionChange={handleSectionChange}
-              />
+              <ErrorBoundary>
+                <SectionsSidebar 
+                  selectedSlug={selectedSlug}
+                  onSectionChange={handleSectionChange}
+                />
+              </ErrorBoundary>
 
               {/* Article List Area */}
               <div className="flex-1">
-                <ArticleList 
+                <ErrorBoundary>
+                  <ArticleList 
                   categoryId={selectedCategoryId}
                   currentPage={currentPage}
                   totalPages={totalPages}
                   onPageChange={setCurrentPage}
                   onTotalPagesChange={setTotalPages}
                 />
+                </ErrorBoundary>
               </div>
             </div>
           </div>

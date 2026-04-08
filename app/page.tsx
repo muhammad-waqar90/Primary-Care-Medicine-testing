@@ -4,6 +4,7 @@ import { BrowseSectionsHeader } from '@/components/browse-sections-header';
 import { ClinicalSection } from '@/components/clinical-section';
 import { AdministrationSection } from '@/components/administration-section';
 import { Footer } from '@/components/footer';
+import { ErrorBoundary } from '@/components/error-boundary';
 
 export default function Home() {
   return (
@@ -11,13 +12,19 @@ export default function Home() {
       <Header />
 
       <main className="flex-1">
-        <HeroSection />
+        <ErrorBoundary>
+          <HeroSection />
+        </ErrorBoundary>
 
         <BrowseSectionsHeader />
 
-        <ClinicalSection />
+        <ErrorBoundary>
+          <ClinicalSection />
+        </ErrorBoundary>
 
-        <AdministrationSection />
+        <ErrorBoundary>
+          <AdministrationSection />
+        </ErrorBoundary>
       </main>
 
       <Footer />

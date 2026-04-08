@@ -4,6 +4,7 @@ import { EmpoweringSection } from '@/components/empowering-section';
 import { GetInTouchSection } from '@/components/get-in-touch-section';
 import { NewsletterSection } from '@/components/newsletter-section';
 import { Footer } from '@/components/footer';
+import { ErrorBoundary } from '@/components/error-boundary';
 
 export default function AboutPage() {
   return (
@@ -11,10 +12,18 @@ export default function AboutPage() {
       <Header />
 
       <main className="flex-1">
-        <AboutHeroSection />
-        <EmpoweringSection />
-        <NewsletterSection />
-        <GetInTouchSection />
+        <ErrorBoundary>
+          <AboutHeroSection />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <EmpoweringSection />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <NewsletterSection />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <GetInTouchSection />
+        </ErrorBoundary>
       </main>
 
       <Footer />

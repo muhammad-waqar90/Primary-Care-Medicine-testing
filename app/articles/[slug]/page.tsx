@@ -7,6 +7,7 @@ import { HeaderWithSearch } from '@/components/header-with-search';
 import { TableOfContentsSidebar } from '@/components/table-of-contents-sidebar';
 import { ArticleCategorySidebar } from '@/components/article-category-sidebar';
 import { Footer } from '@/components/footer';
+import { ErrorBoundary } from '@/components/error-boundary';
 import { fetchPostBySlug, fetchCategoryById, WPPost } from '@/services/wordpress';
 import { decodeHtmlEntities } from '@/lib/utils';
 
@@ -176,14 +177,19 @@ export default function ArticlePage() {
           >
             {/* Left Sidebars Column */}
             <div className="flex flex-col gap-6" style={{ minWidth: '280px', maxWidth: '320px' }}>
-              <TableOfContentsSidebar
-                sections={sections.map((s) => ({ id: s.id, title: s.title, subHeadings: s.subHeadings }))}
-                onSectionClick={scrollToSection}
-              />
-              <ArticleCategorySidebar currentArticle={articleTitle} categoryId={categoryId} />
+              <ErrorBoundary>
+                <TableOfContentsSidebar
+                  sections={sections.map((s) => ({ id: s.id, title: s.title, subHeadings: s.subHeadings }))}
+                  onSectionClick={scrollToSection}
+                />
+              </ErrorBoundary>
+              <ErrorBoundary>
+                <ArticleCategorySidebar currentArticle={articleTitle} categoryId={categoryId} />
+              </ErrorBoundary>
             </div>
 
             {/* Article Content Area */}
+            <ErrorBoundary>
             <div className="flex-1" style={{ '--accent-colour': accentColour } as React.CSSProperties}>
               <h1
                 style={{
@@ -254,6 +260,7 @@ export default function ArticlePage() {
                 );
               })}
             </div>
+            </ErrorBoundary>
           </div>
         </div>
       </main>
