@@ -269,10 +269,21 @@ export function ArticleList({
                       marginBottom: '12px',
                     }}
                   >
-                    <span style={{ fontWeight: 400 }}>Published:</span> {article.publishedDate}
+                    <span style={{ fontWeight: 700 }}>Published:</span> {article.publishedDate}
                   </p>
 
                   {/* Extract */}
+                  <p
+                    style={{
+                      fontFamily: 'inherit',
+                      fontSize: '14px',
+                      color: '#13043F',
+                      fontWeight: 700,
+                      marginBottom: '4px',
+                    }}
+                  >
+                    Extract
+                  </p>
                   <p
                     style={{
                       fontFamily: 'inherit',
