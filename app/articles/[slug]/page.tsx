@@ -80,6 +80,7 @@ export default function ArticlePage() {
   const [sections, setSections] = useState<Section[]>([]);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const [accentColour, setAccentColour] = useState<string>('#E46159');
+  const [categoryId, setCategoryId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -99,8 +100,10 @@ export default function ArticlePage() {
 
           // Fetch category accent colour
           if (data[0].categories.length > 0) {
+            const catId = data[0].categories[0];
+            setCategoryId(catId);
             const catRes = await fetch(
-              `https://primarycaremedicine.itroadway.com/wp-json/wp/v2/categories/${data[0].categories[0]}`
+              `https://primarycaremedicine.itroadway.com/wp-json/wp/v2/categories/${catId}`
             );
             const catData = await catRes.json();
             if (catData.acf?.accent_colour) {
@@ -191,7 +194,7 @@ export default function ArticlePage() {
                 sections={sections.map((s) => ({ id: s.id, title: s.title, subHeadings: s.subHeadings }))}
                 onSectionClick={scrollToSection}
               />
-              <ArticleCategorySidebar currentArticle={articleTitle} />
+              <ArticleCategorySidebar currentArticle={articleTitle} categoryId={categoryId} />
             </div>
 
             {/* Article Content Area */}

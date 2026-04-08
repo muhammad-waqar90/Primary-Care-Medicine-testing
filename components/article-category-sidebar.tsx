@@ -1,28 +1,77 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 
-interface ArticleCategorySidebarProps {
-  categoryTitle?: string;
-  currentArticle?: string;
+interface WPPost {
+  id: number;
+  title: { rendered: string };
+  slug: string;
 }
 
-const mockArticles = [
-  "Emergency Department as a Diagnostic Pathway",
-  "Oncologic Emergencies: Management & Care",
-  "Patients' experiences of cancer diagnosis as a result of an emergency presentation: a qualitative study",
-  "Article 4 Lorem ipsum dolor sit amet",
-  "Article 5 Lorem ipsum dolor sit amet",
-  "Article 6 Lorem ipsum dolor sit amet",
-  "Article 7 Lorem ipsum dolor sit amet",
-  "Article 8 Lorem ipsum dolor sit amet",
-  "Article 9 Lorem ipsum dolor sit amet",
-];
+interface WPCategory {
+  id: number;
+  name: string;
+  acf?: {
+    accent_colour?: string | null;
+  };
+}
+
+interface ArticleCategorySidebarProps {
+  currentArticle?: string;
+  categoryId?: number | null;
+}
+
+function decodeHtmlEntities(text: string): string {
+  return text
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&#039;/g, "'")
+    .replace(/&#8217;/g, "'")
+    .replace(/&#8211;/g, '–');
+}
 
 export function ArticleCategorySidebar({ 
-  categoryTitle = "Clinical Emergencies & Suspected Cancer",
-  currentArticle = "Oncologic Emergencies: Management & Care"
+  currentArticle = "",
+  categoryId = null,
 }: ArticleCategorySidebarProps) {
+  const [articles, setArticles] = useState<{ title: string; slug: string }[]>([]);
+  const [categoryTitle, setCategoryTitle] = useState('');
+  const [accentColour, setAccentColour] = useState('#E46159');
+
+  useEffect(() => {
+    if (!categoryId) return;
+
+    async function fetchData() {
+      try {
+        // Fetch category info
+        const catRes = await fetch(
+          `https://primarycaremedicine.itroadway.com/wp-json/wp/v2/categories/${categoryId}`
+        );
+        const catData: WPCategory = await catRes.json();
+        setCategoryTitle(decodeHtmlEntities(catData.name));
+        if (catData.acf?.accent_colour) {
+          setAccentColour(catData.acf.accent_colour);
+        }
+
+        // Fetch posts in this category
+        const postsRes = await fetch(
+          `https://primarycaremedicine.itroadway.com/wp-json/wp/v2/posts?categories=${categoryId}&per_page=50`
+        );
+        const postsData: WPPost[] = await postsRes.json();
+        setArticles(postsData.map((p) => ({
+          title: decodeHtmlEntities(p.title.rendered),
+          slug: p.slug,
+        })));
+      } catch (error) {
+        console.error('Error fetching sidebar data:', error);
+      }
+    }
+
+    fetchData();
+  }, [categoryId]);
+
   return (
     <div
       style={{
@@ -36,21 +85,19 @@ export function ArticleCategorySidebar({
         flexDirection: 'column',
       }}
     >
-      {/* Category Heading */}
       <h2
         style={{
           fontFamily: 'inherit',
           fontSize: '25px',
           fontWeight: 600,
           lineHeight: '28px',
-          color: '#E46159',
+          color: accentColour,
           marginBottom: '24px',
         }}
       >
         {categoryTitle}
       </h2>
 
-      {/* Scrollable Article List */}
       <div
         className="article-list-scroll"
         style={{
@@ -60,42 +107,27 @@ export function ArticleCategorySidebar({
           direction: 'rtl',
         }}
       >
-        <style jsx>{`
-          .article-list-scroll::-webkit-scrollbar {
-            width: 24px;
-          }
-          .article-list-scroll::-webkit-scrollbar-track {
-            background: #E5E5E5;
-            border-radius: 12px;
-          }
-          .article-list-scroll::-webkit-scrollbar-thumb {
-            background: #24076D;
-            border-radius: 8px;
-            border: 4px solid #E5E5E5;
-            min-height: 108px;
-          }
-        `}</style>
-        
         <div className="flex flex-col gap-4" style={{ direction: 'ltr' }}>
-          {mockArticles.map((article, index) => {
-            const isSelected = article === currentArticle;
+          {articles.map((article) => {
+            const isSelected = article.title === currentArticle;
             return (
-              <button
-                key={index}
-                type="button"
-                className="text-left"
+              <Link
+                key={article.slug}
+                href={`/articles/${article.slug}`}
+                className="text-left block"
                 style={{
                   fontFamily: 'inherit',
                   fontSize: '19px',
                   fontWeight: isSelected ? 600 : 400,
                   color: '#13043F',
                   paddingLeft: isSelected ? '12px' : '0',
-                  borderLeft: isSelected ? '3px solid #24076D' : 'none',
+                  borderLeft: isSelected ? `3px solid ${accentColour}` : 'none',
                   lineHeight: '1.4',
+                  textDecoration: 'none',
                 }}
               >
-                {article}
-              </button>
+                {article.title}
+              </Link>
             );
           })}
         </div>
