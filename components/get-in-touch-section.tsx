@@ -36,7 +36,7 @@ export function GetInTouchSection() {
         alt=""
         style={{
           position: 'absolute',
-          bottom: '-30%',
+          bottom: '-60%',
           left: '10%',
           transform: 'translateX(-50%)',
           width: '1400px',
