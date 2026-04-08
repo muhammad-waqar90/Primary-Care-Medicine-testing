@@ -71,8 +71,8 @@ export function CategoryCard({
   const decodedDescription = decodeHtmlEntities(description || '');
   const waveColor = accentColor || '#6914FF';
   const hasCustomHoverBg = !!hoverBackgroundColor;
-  const cardWidth = compact ? '280px' : '390px';
-  const cardHeight = compact ? '240px' : '289px';
+  const cardWidth = compact ? '310px' : '390px';
+  const cardHeight = compact ? '260px' : '289px';
   const hoverBgColor = hoverBackgroundColor || '#FFFFFF';
   const hoverTextColor = hasCustomHoverBg ? '#FFFFFF' : '#24076D';
   const hoverDescColor = hasCustomHoverBg ? '#FFFFFF' : '#13043F';

@@ -57,7 +57,7 @@ export function AdministrationSection() {
             className="flex flex-wrap justify-center"
             style={{ 
               gap: '20px',
-              maxWidth: '1200px', 
+              maxWidth: '1320px', 
               margin: '0 auto',
             }}
           >
