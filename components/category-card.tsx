@@ -170,7 +170,7 @@ export function CategoryCard({
           {/* Hover state content */}
           <div 
             className="absolute top-0 left-0 p-5 flex flex-col"
-            style={{ maxWidth: '70%', zIndex: 1 }}
+            style={{ maxWidth: '85%', zIndex: 1 }}
           >
             <h3 
               style={{
