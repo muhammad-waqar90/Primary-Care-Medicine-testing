@@ -96,7 +96,7 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
                   height: '73px',
                   backgroundColor: '#6914FF',
                   color: '#FFFFFF',
-                  fontSize: '30px',
+                  fontSize: '22px',
                   fontFamily: 'inherit',
                   borderRadius: '141px',
                 }}
