@@ -2,34 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-
-interface WPPost {
-  id: number;
-  title: { rendered: string };
-  slug: string;
-}
-
-interface WPCategory {
-  id: number;
-  name: string;
-  acf?: {
-    accent_colour?: string | null;
-  };
-}
+import { fetchCategoryById, fetchPostsByCategory } from '@/services/wordpress';
+import { decodeHtmlEntities } from '@/lib/utils';
 
 interface ArticleCategorySidebarProps {
   currentArticle?: string;
   categoryId?: number | null;
-}
-
-function decodeHtmlEntities(text: string): string {
-  return text
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&#039;/g, "'")
-    .replace(/&#8217;/g, "'")
-    .replace(/&#8211;/g, '–');
 }
 
 export function ArticleCategorySidebar({ 
@@ -43,23 +21,15 @@ export function ArticleCategorySidebar({
   useEffect(() => {
     if (!categoryId) return;
 
-    async function fetchData() {
+    async function loadData() {
       try {
-        // Fetch category info
-        const catRes = await fetch(
-          `https://primarycaremedicine.itroadway.com/wp-json/wp/v2/categories/${categoryId}`
-        );
-        const catData: WPCategory = await catRes.json();
+        const catData = await fetchCategoryById(categoryId!);
         setCategoryTitle(decodeHtmlEntities(catData.name));
         if (catData.acf?.accent_colour) {
           setAccentColour(catData.acf.accent_colour);
         }
 
-        // Fetch posts in this category
-        const postsRes = await fetch(
-          `https://primarycaremedicine.itroadway.com/wp-json/wp/v2/posts?categories=${categoryId}&per_page=50`
-        );
-        const postsData: WPPost[] = await postsRes.json();
+        const postsData = await fetchPostsByCategory(categoryId!, 1, 50);
         setArticles(postsData.map((p) => ({
           title: decodeHtmlEntities(p.title.rendered),
           slug: p.slug,
@@ -69,7 +39,7 @@ export function ArticleCategorySidebar({
       }
     }
 
-    fetchData();
+    loadData();
   }, [categoryId]);
 
   return (

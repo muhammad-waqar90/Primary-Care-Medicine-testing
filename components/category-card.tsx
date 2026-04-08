@@ -4,28 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CategoryCardProps } from '@/types/category';
-
-// Helper function to decode HTML entities
-function decodeHtmlEntities(text: string): string {
-  if (!text) return '';
-  const textarea = typeof document !== 'undefined' 
-    ? document.createElement('textarea')
-    : null;
-  if (textarea) {
-    textarea.innerHTML = text;
-    return textarea.value;
-  }
-  // Fallback for server-side
-  return text
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
-    .replace(/&#8217;/g, "'")
-    .replace(/&#8211;/g, '–')
-    .replace(/&#8212;/g, '—');
-}
+import { decodeHtmlEntities } from '@/lib/utils';
 
 // Wave SVG component for hover state - using exact SVG from design
 function WaveDecoration({ color }: { color: string }) {

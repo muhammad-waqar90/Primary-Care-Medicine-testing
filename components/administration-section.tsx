@@ -2,26 +2,21 @@
 
 import { useEffect, useState } from 'react';
 import { CategoryCard } from '@/components/category-card';
-import { WPCategory, Category, transformCategory } from '@/types/category';
-
-const ADMINISTRATION_PARENT_ID = 11;
-const API_ENDPOINT = 'https://primarycaremedicine.itroadway.com/wp-json/wp/v2/categories?per_page=20';
+import { Category, transformCategory } from '@/types/category';
+import { fetchCategories as fetchWPCategories } from '@/services/wordpress';
+import { ADMINISTRATION_PARENT_ID } from '@/constants';
 
 export function AdministrationSection() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function fetchCategories() {
+    async function loadCategories() {
       try {
-        const response = await fetch(API_ENDPOINT);
-        const data: WPCategory[] = await response.json();
-        
-        // Filter for Administration subcategories (parent ID = 11)
+        const data = await fetchWPCategories();
         const adminCategories = data
           .filter((cat) => cat.parent === ADMINISTRATION_PARENT_ID)
           .map((cat) => transformCategory(cat, 'administration'));
-        
         setCategories(adminCategories);
       } catch (error) {
         console.error('Failed to fetch administration categories:', error);
@@ -30,7 +25,7 @@ export function AdministrationSection() {
       }
     }
 
-    fetchCategories();
+    loadCategories();
   }, []);
 
   return (

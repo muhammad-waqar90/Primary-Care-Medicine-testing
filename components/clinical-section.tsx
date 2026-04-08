@@ -2,26 +2,21 @@
 
 import { useEffect, useState } from 'react';
 import { CategoryCard } from '@/components/category-card';
-import { WPCategory, Category, transformCategory } from '@/types/category';
-
-const CLINICAL_PARENT_ID = 1;
-const API_ENDPOINT = 'https://primarycaremedicine.itroadway.com/wp-json/wp/v2/categories?per_page=20';
+import { Category, transformCategory } from '@/types/category';
+import { fetchCategories as fetchWPCategories } from '@/services/wordpress';
+import { CLINICAL_PARENT_ID } from '@/constants';
 
 export function ClinicalSection() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function fetchCategories() {
+    async function loadCategories() {
       try {
-        const response = await fetch(API_ENDPOINT);
-        const data: WPCategory[] = await response.json();
-        
-        // Filter for Clinical subcategories (parent ID = 1)
+        const data = await fetchWPCategories();
         const clinicalCategories = data
           .filter((cat) => cat.parent === CLINICAL_PARENT_ID)
           .map((cat) => transformCategory(cat, 'clinical'));
-        
         setCategories(clinicalCategories);
       } catch (error) {
         console.error('Failed to fetch clinical categories:', error);
@@ -30,7 +25,7 @@ export function ClinicalSection() {
       }
     }
 
-    fetchCategories();
+    loadCategories();
   }, []);
 
   return (

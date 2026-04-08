@@ -2,19 +2,10 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-
-interface WPPost {
-  id: number;
-  title: { rendered: string };
-  date: string;
-  excerpt: { rendered: string };
-  content: { rendered: string };
-  slug: string;
-  categories: number[];
-  acf?: {
-    publication_reference?: string | null;
-  };
-}
+import { fetchPostsByCategory } from '@/services/wordpress';
+import { WPPost } from '@/services/wordpress';
+import { decodeHtmlEntities, stripHtmlTags, formatDate } from '@/lib/utils';
+import { ARTICLES_PER_PAGE } from '@/constants';
 
 interface Article {
   id: number;
@@ -31,38 +22,6 @@ interface ArticleListProps {
   totalPages: number;
   onPageChange: (page: number) => void;
   onTotalPagesChange: (total: number) => void;
-}
-
-// Decode HTML entities
-function decodeHtmlEntities(text: string): string {
-  return text
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
-    .replace(/&#8217;/g, "'")
-    .replace(/&#8211;/g, '–')
-    .replace(/&#8212;/g, '—')
-    .replace(/&nbsp;/g, ' ');
-}
-
-// Strip HTML tags from text
-function stripHtmlTags(html: string): string {
-  return html.replace(/<[^>]*>/g, '').trim();
-}
-
-// Format date as "DD Month YYYY"
-function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  const day = date.getDate().toString().padStart(2, '0');
-  const months = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
-  ];
-  const month = months[date.getMonth()];
-  const year = date.getFullYear();
-  return `${day} ${month} ${year}`;
 }
 
 // Transform WP post to Article format
@@ -119,17 +78,13 @@ export function ArticleList({
 
       setLoading(true);
       try {
-        const response = await fetch(
-          `https://primarycaremedicine.itroadway.com/wp-json/wp/v2/posts?categories=${categoryId}&per_page=18&page=${currentPage}`
-        );
-        
-        const posts: WPPost[] = await response.json();
+        const posts = await fetchPostsByCategory(categoryId, currentPage, ARTICLES_PER_PAGE);
         const transformedArticles = posts.map(transformPost);
         setArticles(transformedArticles);
         
         // Simple pagination: if 18 posts returned, there may be more pages
         // If fewer than 18, this is the last page
-        if (posts.length === 18) {
+        if (posts.length === ARTICLES_PER_PAGE) {
           // There may be more pages - set totalPages to currentPage + 1
           onTotalPagesChange(currentPage + 1);
         } else if (posts.length > 0) {

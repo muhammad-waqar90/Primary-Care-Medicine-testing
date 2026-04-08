@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import { fetchCategories as fetchWPCategories } from '@/services/wordpress';
+import { decodeHtmlEntities } from '@/lib/utils';
 
 interface SubCategory {
   id: number;
@@ -9,32 +11,9 @@ interface SubCategory {
   accentColor: string;
 }
 
-interface WPCategory {
-  id: number;
-  name: string;
-  slug: string;
-  parent: number;
-  acf: {
-    accent_colour: string | null;
-  };
-}
-
 interface SectionsSidebarProps {
   selectedSlug?: string | null;
   onSectionChange?: (slug: string, name: string) => void;
-}
-
-// Decode HTML entities
-function decodeHtmlEntities(text: string): string {
-  return text
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
-    .replace(/&#8217;/g, "'")
-    .replace(/&#8211;/g, '–')
-    .replace(/&#8212;/g, '—');
 }
 
 export function SectionsSidebar({ 
@@ -47,23 +26,17 @@ export function SectionsSidebar({
   const [activeSlug, setActiveSlug] = useState<string | null>(selectedSlug || null);
 
   useEffect(() => {
-    async function fetchSubcategories() {
+    async function loadSubcategories() {
       try {
-        const response = await fetch(
-          'https://primarycaremedicine.itroadway.com/wp-json/wp/v2/categories?per_page=20'
-        );
-        const data: WPCategory[] = await response.json();
-        
-        // Filter to only subcategories (parent !== 0)
+        const data = await fetchWPCategories();
         const subs = data
           .filter((cat) => cat.parent !== 0)
           .map((cat) => ({
             id: cat.id,
             name: decodeHtmlEntities(cat.name),
             slug: cat.slug,
-            accentColor: cat.acf?.accent_colour || '#E85A24', // default orange
+            accentColor: cat.acf?.accent_colour || '#E85A24',
           }));
-        
         setSubcategories(subs);
         
         // Set first subcategory as active by default if none selected
@@ -78,7 +51,7 @@ export function SectionsSidebar({
       }
     }
 
-    fetchSubcategories();
+    loadSubcategories();
   }, []);
 
   // Update active slug when prop changes

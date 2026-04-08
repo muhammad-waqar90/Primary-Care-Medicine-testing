@@ -7,13 +7,8 @@ import { HeaderWithSearch } from '@/components/header-with-search';
 import { TableOfContentsSidebar } from '@/components/table-of-contents-sidebar';
 import { ArticleCategorySidebar } from '@/components/article-category-sidebar';
 import { Footer } from '@/components/footer';
-
-interface WPPost {
-  id: number;
-  title: { rendered: string };
-  content: { rendered: string };
-  categories: number[];
-}
+import { fetchPostBySlug, fetchCategoryById, WPPost } from '@/services/wordpress';
+import { decodeHtmlEntities } from '@/lib/utils';
 
 // Sanitise HTML content from WordPress to prevent XSS
 function sanitiseHtml(html: string): string {
@@ -35,19 +30,6 @@ interface Section {
   title: string;
   content: string;
   subHeadings: SubHeading[];
-}
-
-function decodeHtmlEntities(text: string): string {
-  return text
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
-    .replace(/&#8217;/g, "'")
-    .replace(/&#8211;/g, '–')
-    .replace(/&#8212;/g, '—')
-    .replace(/&nbsp;/g, ' ');
 }
 
 function parseSections(html: string): Section[] {
@@ -95,28 +77,21 @@ export default function ArticlePage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function fetchPost() {
+    async function loadPost() {
       try {
-        const response = await fetch(
-          `https://primarycaremedicine.itroadway.com/wp-json/wp/v2/posts?slug=${slug}`
-        );
-        const data: WPPost[] = await response.json();
-        if (data.length > 0) {
-          setPost(data[0]);
-          const parsed = parseSections(data[0].content.rendered);
+        const postData = await fetchPostBySlug(slug);
+        if (postData) {
+          setPost(postData);
+          const parsed = parseSections(postData.content.rendered);
           setSections(parsed);
           if (parsed.length > 0) {
             setExpandedIds(new Set([parsed[0].id]));
           }
 
-          // Fetch category accent colour
-          if (data[0].categories.length > 0) {
-            const catId = data[0].categories[0];
+          if (postData.categories.length > 0) {
+            const catId = postData.categories[0];
             setCategoryId(catId);
-            const catRes = await fetch(
-              `https://primarycaremedicine.itroadway.com/wp-json/wp/v2/categories/${catId}`
-            );
-            const catData = await catRes.json();
+            const catData = await fetchCategoryById(catId);
             if (catData.acf?.accent_colour) {
               setAccentColour(catData.acf.accent_colour);
             }
@@ -129,7 +104,7 @@ export default function ArticlePage() {
       }
     }
 
-    fetchPost();
+    loadPost();
   }, [slug]);
 
   const toggleSection = (id: string) => {

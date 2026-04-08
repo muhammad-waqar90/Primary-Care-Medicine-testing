@@ -5,37 +5,8 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { HeaderWithSearch } from '@/components/header-with-search';
 import { Footer } from '@/components/footer';
-
-interface WPPost {
-  id: number;
-  title: { rendered: string };
-  excerpt: { rendered: string };
-  date: string;
-  slug: string;
-}
-
-function decodeHtmlEntities(text: string): string {
-  return text
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&#039;/g, "'")
-    .replace(/&#8217;/g, "'")
-    .replace(/&#8211;/g, '–')
-    .replace(/&#8212;/g, '—')
-    .replace(/&nbsp;/g, ' ');
-}
-
-function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, '').trim();
-}
-
-function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  const day = date.getDate().toString().padStart(2, '0');
-  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  return `${day} ${months[date.getMonth()]} ${date.getFullYear()}`;
-}
+import { searchPosts, WPPost } from '@/services/wordpress';
+import { decodeHtmlEntities, stripHtmlTags, formatDate } from '@/lib/utils';
 
 function SearchContent() {
   const searchParams = useSearchParams();
@@ -50,13 +21,10 @@ function SearchContent() {
       return;
     }
 
-    async function fetchResults() {
+    async function loadResults() {
       setLoading(true);
       try {
-        const response = await fetch(
-          `https://primarycaremedicine.itroadway.com/wp-json/wp/v2/posts?search=${encodeURIComponent(query)}&per_page=50`
-        );
-        const data: WPPost[] = await response.json();
+        const data = await searchPosts(query);
         setResults(data);
       } catch (error) {
         console.error('Error searching:', error);
@@ -65,7 +33,7 @@ function SearchContent() {
       }
     }
 
-    fetchResults();
+    loadResults();
   }, [query]);
 
   return (
@@ -120,7 +88,7 @@ function SearchContent() {
                   <span style={{ fontWeight: 700 }}>Published:</span> {formatDate(post.date)}
                 </p>
                 <p style={{ fontSize: '14px', color: '#13043F', lineHeight: '1.6' }}>
-                  {stripHtml(decodeHtmlEntities(post.excerpt.rendered)).substring(0, 200)}...
+                  {stripHtmlTags(decodeHtmlEntities(post.excerpt.rendered)).substring(0, 200)}...
                 </p>
               </div>
             ))}

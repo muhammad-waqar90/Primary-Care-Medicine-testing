@@ -8,30 +8,8 @@ import { SortBar } from '@/components/sort-bar';
 import { SectionsSidebar } from '@/components/sections-sidebar';
 import { ArticleList } from '@/components/article-list';
 import { Footer } from '@/components/footer';
-
-interface WPCategory {
-  id: number;
-  name: string;
-  slug: string;
-  parent: number;
-  acf: {
-    accent_colour: string | null;
-    category_banner: string | null;
-  };
-}
-
-// Decode HTML entities
-function decodeHtmlEntities(text: string): string {
-  return text
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
-    .replace(/&#8217;/g, "'")
-    .replace(/&#8211;/g, '–')
-    .replace(/&#8212;/g, '—');
-}
+import { fetchCategories as fetchWPCategories, WPCategory } from '@/services/wordpress';
+import { decodeHtmlEntities } from '@/lib/utils';
 
 function ContentsPageContent() {
   const searchParams = useSearchParams();
@@ -48,17 +26,12 @@ function ContentsPageContent() {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  // Fetch categories on mount
   useEffect(() => {
-    async function fetchCategories() {
+    async function loadCategories() {
       try {
-        const response = await fetch(
-          'https://primarycaremedicine.itroadway.com/wp-json/wp/v2/categories?per_page=20'
-        );
-        const data: WPCategory[] = await response.json();
+        const data = await fetchWPCategories();
         setCategories(data);
         
-        // Filter to subcategories only
         const subcategories = data.filter((cat) => cat.parent !== 0);
         
         if (categorySlug) {
@@ -93,7 +66,7 @@ function ContentsPageContent() {
       }
     }
 
-    fetchCategories();
+    loadCategories();
   }, [categorySlug]);
 
   const handleSectionChange = (slug: string, name: string) => {
