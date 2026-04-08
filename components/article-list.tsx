@@ -11,6 +11,9 @@ interface WPPost {
   content: { rendered: string };
   slug: string;
   categories: number[];
+  acf?: {
+    publication_reference?: string | null;
+  };
 }
 
 interface Article {
@@ -19,6 +22,7 @@ interface Article {
   publishedDate: string;
   extract: string;
   slug: string;
+  publicationReference: string | null;
 }
 
 interface ArticleListProps {
@@ -79,6 +83,7 @@ function transformPost(post: WPPost): Article {
     publishedDate,
     extract,
     slug: post.slug,
+    publicationReference: post.acf?.publication_reference || null,
   };
 }
 
@@ -256,6 +261,20 @@ export function ArticleList({
               >
                 {article.title}
               </Link>
+
+              {/* Publication Reference */}
+              {article.publicationReference && (
+                <p
+                  style={{
+                    fontFamily: 'inherit',
+                    fontSize: '14px',
+                    color: '#3F8BFD',
+                    marginTop: '4px',
+                  }}
+                >
+                  {article.publicationReference}
+                </p>
+              )}
 
               {/* Expanded Content */}
               {expandedId === article.id && (
