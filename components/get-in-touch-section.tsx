@@ -27,26 +27,12 @@ export function GetInTouchSection() {
 
   return (
     <section
-      className="w-full bg-white relative overflow-hidden"
+      className="w-full bg-white"
       style={{ height: "700px" }}
     >
-      {/* Background shape */}
-      <img
-        src="/images/about-bg-shape.svg"
-        alt=""
-        style={{
-          position: 'absolute',
-          bottom: '-60%',
-          left: '10%',
-          transform: 'translateX(-50%)',
-          width: '1400px',
-          pointerEvents: 'none',
-          opacity: 0.6,
-        }}
-      />
       <div
-        className="container mx-auto px-4 h-full flex items-center relative"
-        style={{ maxWidth: "1280px", zIndex: 1 }}
+        className="container mx-auto px-4 h-full flex items-center"
+        style={{ maxWidth: "1280px" }}
       >
         <div className="flex items-center justify-between w-full gap-12">
           {/* Left Column - Text and Social Icons */}
