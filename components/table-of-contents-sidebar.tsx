@@ -1,8 +1,14 @@
 "use client";
 
+interface SubHeading {
+  id: string;
+  title: string;
+}
+
 interface TocSection {
   id: string;
   title: string;
+  subHeadings?: SubHeading[];
 }
 
 interface TableOfContentsSidebarProps {
@@ -58,6 +64,32 @@ export function TableOfContentsSidebar({ sections = [], onSectionClick }: TableO
               >
                 {section.title}
               </button>
+              {section.subHeadings && section.subHeadings.length > 0 && (
+                <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 0 16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  {section.subHeadings.map((sub) => (
+                    <li key={sub.id}>
+                      <button
+                        type="button"
+                        onClick={() => onSectionClick?.(sub.id)}
+                        style={{
+                          fontFamily: 'inherit',
+                          fontSize: '13px',
+                          fontWeight: 400,
+                          color: 'rgba(255,255,255,0.75)',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                          background: 'none',
+                          border: 'none',
+                          padding: 0,
+                          lineHeight: '1.4',
+                        }}
+                      >
+                        {sub.title}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>

@@ -127,6 +127,27 @@
 }
 
 /* Article content styles */
+.article-content h2,
+.article-content h3,
+.article-content h4 {
+  font-weight: 700;
+  color: #24076D;
+  margin-bottom: 12px;
+  margin-top: 16px;
+}
+
+.article-content h2 {
+  font-size: 22px;
+}
+
+.article-content h3 {
+  font-size: 19px;
+}
+
+.article-content h4 {
+  font-size: 16px;
+}
+
 .article-content p {
   margin-bottom: 16px;
 }

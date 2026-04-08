@@ -14,10 +14,16 @@ interface WPPost {
   categories: number[];
 }
 
+interface SubHeading {
+  id: string;
+  title: string;
+}
+
 interface Section {
   id: string;
   title: string;
   content: string;
+  subHeadings: SubHeading[];
 }
 
 function decodeHtmlEntities(text: string): string {
@@ -41,11 +47,24 @@ function parseSections(html: string): Section[] {
 
   while ((match = detailsRegex.exec(html)) !== null) {
     const title = decodeHtmlEntities(match[1].replace(/<[^>]*>/g, '').trim());
-    const content = match[2].trim();
+    let content = match[2].trim();
+    const subHeadings: SubHeading[] = [];
+
+    // Parse h3 headings and add IDs
+    let subIndex = 0;
+    content = content.replace(/<h3[^>]*>(.*?)<\/h3>/gi, (fullMatch, innerText) => {
+      const headingId = `section-${index}-heading-${subIndex}`;
+      const headingTitle = decodeHtmlEntities(innerText.replace(/<[^>]*>/g, '').trim());
+      subHeadings.push({ id: headingId, title: headingTitle });
+      subIndex++;
+      return `<h3 id="${headingId}">${innerText}</h3>`;
+    });
+
     sections.push({
       id: `section-${index}`,
       title,
       content,
+      subHeadings,
     });
     index++;
   }
@@ -169,7 +188,7 @@ export default function ArticlePage() {
             {/* Left Sidebars Column */}
             <div className="flex flex-col gap-6" style={{ minWidth: '280px', maxWidth: '320px' }}>
               <TableOfContentsSidebar
-                sections={sections.map((s) => ({ id: s.id, title: s.title }))}
+                sections={sections.map((s) => ({ id: s.id, title: s.title, subHeadings: s.subHeadings }))}
                 onSectionClick={scrollToSection}
               />
               <ArticleCategorySidebar currentArticle={articleTitle} />
