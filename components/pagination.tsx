@@ -1,3 +1,5 @@
+import styles from './pagination.module.css';
+
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
@@ -15,11 +17,9 @@ function getPageNumbers(currentPage: number, totalPages: number): number[] {
   } else {
     let start = Math.max(1, currentPage - 2);
     const end = Math.min(totalPages, start + maxVisiblePages - 1);
-
     if (end - start < maxVisiblePages - 1) {
       start = Math.max(1, end - maxVisiblePages + 1);
     }
-
     for (let i = start; i <= end; i++) {
       pages.push(i);
     }
@@ -36,29 +36,16 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
     }
   };
 
+  const isPrevDisabled = currentPage === 1;
+  const isNextDisabled = currentPage === totalPages;
+
   return (
-    <div
-      className="flex flex-col sm:flex-row items-center justify-center"
-      style={{
-        marginTop: '48px',
-        marginBottom: '48px',
-        gap: '16px',
-      }}
-    >
+    <div className={`flex flex-col sm:flex-row items-center justify-center ${styles.container}`}>
       <button
         type="button"
         onClick={() => goToPage(currentPage - 1)}
-        disabled={currentPage === 1}
-        className="flex items-center justify-center gap-2"
-        style={{
-          width: '180px',
-          height: '46px',
-          backgroundColor: currentPage === 1 ? '#9CA3AF' : '#24076D',
-          borderRadius: '100px',
-          fontSize: '16px',
-          color: '#FFFFFF',
-          cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
-        }}
+        disabled={isPrevDisabled}
+        className={`flex items-center justify-center gap-2 ${styles.navButton} ${isPrevDisabled ? styles.navButtonDisabled : styles.navButtonActive}`}
       >
         <svg
           width="10"
@@ -75,8 +62,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         Previous Articles
       </button>
 
-      {/* Mobile page indicator */}
-      <span className="sm:hidden text-[14px]" style={{ color: '#13043F' }}>
+      <span className={`sm:hidden ${styles.mobileIndicator}`}>
         Page {currentPage} of {totalPages}
       </span>
 
@@ -86,12 +72,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
             key={page}
             type="button"
             onClick={() => goToPage(page)}
-            style={{
-              fontSize: '18px',
-              fontWeight: page === currentPage ? 600 : 400,
-              color: '#13043F',
-              cursor: 'pointer',
-            }}
+            className={`${styles.pageNumber} ${page === currentPage ? styles.pageNumberActive : ''}`}
           >
             {page}
           </button>
@@ -101,17 +82,8 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
       <button
         type="button"
         onClick={() => goToPage(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className="flex items-center justify-center gap-2"
-        style={{
-          width: '180px',
-          height: '46px',
-          backgroundColor: currentPage === totalPages ? '#9CA3AF' : '#24076D',
-          borderRadius: '100px',
-          fontSize: '16px',
-          color: '#FFFFFF',
-          cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
-        }}
+        disabled={isNextDisabled}
+        className={`flex items-center justify-center gap-2 ${styles.navButton} ${isNextDisabled ? styles.navButtonDisabled : styles.navButtonActive}`}
       >
         Next Articles
         <svg

@@ -1,5 +1,7 @@
 'use client';
 
+import styles from './table-of-contents-sidebar.module.css';
+
 interface SubHeading {
   id: string;
   title: string;
@@ -21,30 +23,11 @@ export function TableOfContentsSidebar({
   onSectionClick,
 }: TableOfContentsSidebarProps) {
   return (
-    <div
-      style={{
-        backgroundColor: '#24076D',
-        borderRadius: '20px',
-        padding: '32px 28px',
-        width: '100%',
-      }}
-    >
-      <h2
-        style={{
-          fontFamily: 'inherit',
-          fontSize: '24px',
-          fontWeight: 600,
-          color: '#FFFFFF',
-          marginBottom: '24px',
-        }}
-      >
-        Table of Contents
-      </h2>
+    <nav className={styles.container} aria-label="Table of contents">
+      <h2 className={styles.heading}>Table of Contents</h2>
 
       {sections.length === 0 ? (
-        <p style={{ fontFamily: 'inherit', fontSize: '14px', color: 'rgba(255,255,255,0.6)' }}>
-          No sections available
-        </p>
+        <p className={styles.empty}>No sections available</p>
       ) : (
         <ul
           style={{
@@ -61,18 +44,7 @@ export function TableOfContentsSidebar({
               <button
                 type="button"
                 onClick={() => onSectionClick?.(section.id)}
-                style={{
-                  fontFamily: 'inherit',
-                  fontSize: '15px',
-                  fontWeight: 600,
-                  color: '#FFFFFF',
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  background: 'none',
-                  border: 'none',
-                  padding: 0,
-                  lineHeight: '1.4',
-                }}
+                className={styles.sectionButton}
               >
                 {section.title}
               </button>
@@ -92,18 +64,7 @@ export function TableOfContentsSidebar({
                       <button
                         type="button"
                         onClick={() => onSectionClick?.(sub.id)}
-                        style={{
-                          fontFamily: 'inherit',
-                          fontSize: '13px',
-                          fontWeight: 400,
-                          color: 'rgba(255,255,255,0.75)',
-                          cursor: 'pointer',
-                          textAlign: 'left',
-                          background: 'none',
-                          border: 'none',
-                          padding: 0,
-                          lineHeight: '1.4',
-                        }}
+                        className={styles.subButton}
                       >
                         {sub.title}
                       </button>
@@ -115,6 +76,6 @@ export function TableOfContentsSidebar({
           ))}
         </ul>
       )}
-    </div>
+    </nav>
   );
 }

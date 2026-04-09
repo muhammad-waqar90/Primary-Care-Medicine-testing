@@ -1,0 +1,47 @@
+.article {
+  border-bottom: 1px solid #13043f;
+}
+
+.title {
+  font-size: 19px;
+  font-weight: 600;
+  color: #24076d;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  display: block;
+}
+
+.publication {
+  font-size: 14px;
+  color: #3f8bfd;
+  margin-top: 4px;
+}
+
+.meta {
+  font-size: 14px;
+  color: #13043f;
+  margin-bottom: 12px;
+}
+
+.extractLabel {
+  font-size: 14px;
+  color: #13043f;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.extractText {
+  font-size: 14px;
+  color: #13043f;
+  line-height: 1.6;
+}
+
+.toggleButton {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+  color: #13043f;
+  font-weight: 300;
+  cursor: pointer;
+}

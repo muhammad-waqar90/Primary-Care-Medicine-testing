@@ -1,0 +1,30 @@
+.section {
+  border-bottom: 1px solid #13043f;
+}
+
+.trigger {
+  padding: 24px 0;
+  cursor: pointer;
+}
+
+.triggerTitle {
+  font-size: 19px;
+  font-weight: 600;
+  color: #24076d;
+  line-height: 1.4;
+}
+
+.triggerIcon {
+  font-size: 24px;
+  color: #13043f;
+  font-weight: 300;
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+.content {
+  padding-bottom: 24px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #13043f;
+}

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { fetchCategoryById, fetchPostsByCategory } from '@/services/wordpress';
 import { decodeHtmlEntities } from '@/lib/utils';
+import styles from './article-category-sidebar.module.css';
 
 interface ArticleCategorySidebarProps {
   currentArticle?: string;
@@ -36,46 +37,23 @@ export function ArticleCategorySidebar({
             slug: p.slug,
           }))
         );
-      } catch (error) {}
+      } catch {
+        // Silently handle errors
+      }
     }
 
     loadData();
   }, [categoryId]);
 
   return (
-    <div
-      style={{
-        width: '329px',
-        height: '772px',
-        backgroundColor: '#FFFFFF',
-        borderRadius: '12px',
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
-        padding: '24px',
-        display: 'flex',
-        flexDirection: 'column',
-      }}
-    >
-      <h2
-        style={{
-          fontFamily: 'inherit',
-          fontSize: '25px',
-          fontWeight: 600,
-          lineHeight: '28px',
-          color: accentColour,
-          marginBottom: '24px',
-        }}
-      >
+    <nav className={styles.container} aria-label="Category articles">
+      <h2 className={styles.heading} style={{ color: accentColour }}>
         {categoryTitle}
       </h2>
 
       <div
         className="article-list-scroll"
-        style={{
-          flex: 1,
-          overflowY: 'auto',
-          paddingLeft: '8px',
-          direction: 'rtl',
-        }}
+        style={{ flex: 1, overflowY: 'auto', paddingLeft: '8px', direction: 'rtl' }}
       >
         <div className="flex flex-col gap-4" style={{ direction: 'ltr' }}>
           {articles.map((article) => {
@@ -84,16 +62,9 @@ export function ArticleCategorySidebar({
               <Link
                 key={article.slug}
                 href={`/articles/${article.slug}`}
-                className="text-left block"
+                className={`text-left block ${styles.articleLink} ${isSelected ? styles.articleLinkActive : styles.articleLinkInactive}`}
                 style={{
-                  fontFamily: 'inherit',
-                  fontSize: '19px',
-                  fontWeight: isSelected ? 600 : 400,
-                  color: '#13043F',
-                  paddingLeft: isSelected ? '12px' : '0',
                   borderLeft: isSelected ? `3px solid ${accentColour}` : 'none',
-                  lineHeight: '1.4',
-                  textDecoration: 'none',
                 }}
               >
                 {article.title}
@@ -102,6 +73,6 @@ export function ArticleCategorySidebar({
           })}
         </div>
       </div>
-    </div>
+    </nav>
   );
 }
