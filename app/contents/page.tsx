@@ -121,8 +121,8 @@ function ContentsPageContent() {
               onPageChange={setCurrentPage}
             />
 
-            {/* Two Column Layout - 46px below sort bar */}
-            <div className="flex gap-8" style={{ marginTop: '46px' }}>
+            {/* Two Column Layout - stacks on mobile */}
+            <div className="flex flex-col md:flex-row gap-6 md:gap-8" style={{ marginTop: '24px' }}>
               {/* Sections Sidebar */}
               <ErrorBoundary>
                 <SectionsSidebar 

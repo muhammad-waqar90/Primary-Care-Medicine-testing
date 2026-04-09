@@ -30,16 +30,12 @@ export function ClinicalSection() {
   return (
     <section 
       className="w-full bg-[#24076D]"
-      style={{ minHeight: '898px', paddingBottom: '48px' }}
+      style={{ paddingBottom: '48px' }}
     >
-      <div className="container mx-auto px-4">
+      <div className="mx-auto px-4" style={{ maxWidth: '1392px' }}>
         <h2 
-          className="text-center pt-12 pb-8"
-          style={{ 
-            fontFamily: 'inherit',
-            fontSize: '55px',
-            color: '#FFFFFF'
-          }}
+          className="text-center pt-8 sm:pt-12 pb-6 sm:pb-8 text-[36px] sm:text-[45px] lg:text-[55px]"
+          style={{ color: '#FFFFFF' }}
         >
           Clinical
         </h2>
@@ -48,12 +44,8 @@ export function ClinicalSection() {
           <div className="text-white text-center">Loading categories...</div>
         ) : (
           <div 
-            className="flex flex-wrap justify-center"
-            style={{ 
-              gap: '20px',
-              maxWidth: '1230px', 
-              margin: '0 auto',
-            }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 justify-items-center"
+            style={{ maxWidth: '1230px', margin: '0 auto' }}
           >
             {categories.map((category) => (
               <CategoryCard

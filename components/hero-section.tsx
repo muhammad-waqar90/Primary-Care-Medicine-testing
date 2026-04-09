@@ -26,47 +26,40 @@ export function HeroSection() {
         className="relative overflow-hidden w-full"
         style={{
           maxWidth: '1392px',
-          minHeight: '648px',
           borderRadius: '20px',
         }}
       >
-        {/* Background image - full coverage, positioned to show books on right */}
+        {/* Background image */}
         <img
           src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Banner-ZhK2kPEv1b5QDmqxieqnpXP8KuMipa.png"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 w-full h-full"
-          style={{
-            objectFit: 'cover',
-            objectPosition: 'right center',
-          }}
+          style={{ objectFit: 'cover', objectPosition: 'right center' }}
         />
         
-        {/* Content overlay - positioned on left 50% */}
-        <div className="relative z-10 h-full flex flex-col justify-center px-8 md:px-12 lg:px-16 py-12 md:py-16 lg:py-20">
-          <div className="w-full md:w-1/2">
-            {/* Headline - 75px, line-height 70px, color #24076D, exactly 2 lines */}
+        {/* Content overlay */}
+        <div className="relative z-10 h-full flex flex-col justify-center px-6 sm:px-8 md:px-12 lg:px-16 py-10 sm:py-12 md:py-16 lg:py-20">
+          <div className="w-full md:w-2/3 lg:w-1/2">
             <h1 
-              className="font-normal tracking-tight mb-8 whitespace-nowrap"
-              style={{
-                fontSize: '75px',
-                lineHeight: '70px',
-                color: '#24076D',
-                fontFamily: 'inherit',
-              }}
+              className="font-normal tracking-tight mb-6 sm:mb-8"
+              style={{ color: '#24076D' }}
             >
-              Trusted learning.
-              <br />
-              Better primary care.
+              <span className="block text-[36px] leading-[38px] sm:text-[50px] sm:leading-[52px] md:text-[60px] md:leading-[62px] lg:text-[75px] lg:leading-[70px]">
+                Trusted learning.
+              </span>
+              <span className="block text-[36px] leading-[38px] sm:text-[50px] sm:leading-[52px] md:text-[60px] md:leading-[62px] lg:text-[75px] lg:leading-[70px]">
+                Better primary care.
+              </span>
             </h1>
 
-            {/* Search bar - 692px x 73px, pill shape with 140px radius */}
+            {/* Search bar */}
             <div 
-              className="flex mb-8 bg-white shadow-lg"
+              className="flex mb-6 sm:mb-8 bg-white shadow-lg"
               style={{ 
-                width: '692px',
-                maxWidth: '100%',
-                height: '73px',
+                maxWidth: '692px',
+                width: '100%',
+                height: '56px',
                 borderRadius: '140px',
               }}
             >
@@ -76,43 +69,30 @@ export function HeroSection() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="flex-1 bg-transparent border-0 pl-8 pr-4 focus:outline-none placeholder:text-[#8D8D9E]"
-                style={{
-                  fontSize: '20px',
-                  fontFamily: 'inherit',
-                  color: '#13043F',
-                  borderRadius: '140px 0 0 140px',
-                }}
+                className="flex-1 bg-transparent border-0 pl-6 sm:pl-8 pr-2 focus:outline-none placeholder:text-[#8D8D9E] text-[16px] sm:text-[20px]"
+                style={{ color: '#13043F', borderRadius: '140px 0 0 140px' }}
                 aria-label="Search chapters"
               />
-              {/* Search button - 185px x 73px, #6914FF, 141px radius */}
               <button
                 onClick={handleSearch}
-                className="flex items-center justify-center gap-2 font-semibold hover:opacity-90 transition-opacity"
+                className="flex items-center justify-center gap-2 font-semibold hover:opacity-90 transition-opacity shrink-0"
                 style={{
-                  width: '185px',
-                  height: '73px',
+                  width: '120px',
+                  height: '56px',
                   backgroundColor: '#6914FF',
                   color: '#FFFFFF',
-                  fontSize: '22px',
-                  fontFamily: 'inherit',
+                  fontSize: '18px',
                   borderRadius: '141px',
                 }}
               >
                 Search
-                <Search className="w-5 h-5" />
+                <Search className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </div>
 
-            {/* Tagline - 19px, color #13043F */}
             <p 
-              className="leading-relaxed font-normal"
-              style={{
-                fontSize: '19px',
-                color: '#13043F',
-                fontFamily: 'inherit',
-                maxWidth: '500px',
-              }}
+              className="leading-relaxed font-normal text-[16px] sm:text-[19px]"
+              style={{ color: '#13043F', maxWidth: '500px' }}
             >
               Trusted knowledge for the Primary Care Workforce, providing training,
               guidance and support for confident decision-making across every part

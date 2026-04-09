@@ -169,13 +169,13 @@ export default function ArticlePage() {
           background: 'linear-gradient(180deg, #EEECF0 0%, #FFFFFF 69%, #F3F3F3 100%)',
         }}
       >
-        <div className="flex justify-center px-4 py-8">
+        <div className="flex justify-center px-4 py-6 sm:py-8">
           <div
-            className="flex gap-12"
+            className="flex flex-col lg:flex-row gap-6 lg:gap-12"
             style={{ width: '1392px', maxWidth: '100%' }}
           >
-            {/* Left Sidebars Column */}
-            <div className="flex flex-col gap-6" style={{ minWidth: '280px', maxWidth: '320px' }}>
+            {/* Left Sidebars Column — hidden on mobile, shown as row on tablet, column on desktop */}
+            <div className="hidden md:flex flex-col gap-6 lg:min-w-[280px] lg:max-w-[320px]">
               <ErrorBoundary>
                 <TableOfContentsSidebar
                   sections={sections.map((s) => ({ id: s.id, title: s.title, subHeadings: s.subHeadings }))}
@@ -191,13 +191,10 @@ export default function ArticlePage() {
             <ErrorBoundary>
             <div className="flex-1" style={{ '--accent-colour': accentColour } as React.CSSProperties}>
               <h1
+                className="text-[36px] leading-[38px] sm:text-[50px] sm:leading-[52px] lg:text-[75px] lg:leading-[75px] mb-6 sm:mb-8 lg:mb-12"
                 style={{
-                  fontFamily: 'inherit',
-                  fontSize: '75px',
                   fontWeight: 400,
-                  lineHeight: '75px',
                   color: accentColour,
-                  marginBottom: '48px',
                 }}
               >
                 {articleTitle}

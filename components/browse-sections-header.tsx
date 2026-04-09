@@ -21,26 +21,14 @@ export function BrowseSectionsHeader() {
       />
       <div className="container mx-auto px-4 h-full flex flex-col items-center justify-center relative" style={{ zIndex: 2 }}>
         <h2 
-          className="text-center"
-          style={{ 
-            fontFamily: 'inherit',
-            fontSize: '55px',
-            color: '#24076D',
-            fontWeight: 400,
-            lineHeight: 1.2,
-          }}
+          className="text-center text-[36px] sm:text-[45px] lg:text-[55px]"
+          style={{ color: '#24076D', fontWeight: 400, lineHeight: 1.2 }}
         >
           Browse By Sections
         </h2>
         <p 
-          className="text-center max-w-2xl mt-4"
-          style={{ 
-            fontFamily: 'inherit',
-            fontSize: '19px',
-            color: '#13043F',
-            fontWeight: 400,
-            lineHeight: 'normal',
-          }}
+          className="text-center max-w-2xl mt-4 text-[16px] sm:text-[19px] px-4"
+          style={{ color: '#13043F', fontWeight: 400, lineHeight: 'normal' }}
         >
           Explore key areas of primary care with clear, organised sections designed to
           help you find the information you need quickly.
