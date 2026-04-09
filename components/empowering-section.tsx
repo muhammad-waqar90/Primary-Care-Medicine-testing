@@ -1,11 +1,11 @@
 import Image from 'next/image';
+import styles from './empowering-section.module.css';
 
 export function EmpoweringSection() {
   return (
     <section className="w-full bg-white py-10 sm:py-16">
-      <div className="mx-auto px-4" style={{ maxWidth: '1392px' }}>
+      <div className={`mx-auto px-4 ${styles.container}`}>
         <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12 w-full">
-          {/* Left column - Image */}
           <div className="flex-shrink-0 w-full md:w-auto">
             <Image
               src="/images/empowering-workforce.png"
@@ -17,20 +17,12 @@ export function EmpoweringSection() {
             />
           </div>
 
-          {/* Right column - Text */}
           <div className="flex flex-col">
-            <h2
-              className="text-[32px] sm:text-[42px] lg:text-[55px]"
-              style={{ color: '#24076D', fontWeight: 400, lineHeight: 1.1 }}
-            >
+            <h2 className={`text-[32px] sm:text-[42px] lg:text-[55px] ${styles.title}`}>
               Empowering your <br className="hidden sm:block" />
               entire Workforce
             </h2>
-
-            <p
-              className="mt-4 sm:mt-6 text-[16px] sm:text-[19px]"
-              style={{ color: '#13043F', fontWeight: 400, lineHeight: 1.6 }}
-            >
+            <p className={`mt-4 sm:mt-6 text-[16px] sm:text-[19px] ${styles.description}`}>
               We provide trusted, pioneering knowledge designed to empower every role within the
               primary care workforce. By simplifying learning and connecting essential global
               resources, we support both clinical and non-clinical professionals in their pursuit of

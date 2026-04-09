@@ -1,0 +1,48 @@
+.headerInner {
+  max-width: 1392px;
+}
+
+.dateTime {
+  font-size: 19px;
+  color: #3c0ec9;
+}
+
+.aboutLink {
+  font-size: 19px;
+  color: #3c0ec9;
+  font-weight: 600;
+}
+
+.contentsButton {
+  background-color: #6914ff;
+  font-size: 19px;
+  font-weight: 600;
+  width: 121px;
+  height: 44px;
+  border-radius: 200px;
+  box-shadow: 0 4px 12px rgba(105, 20, 255, 0.3);
+}
+
+.mobileContentsButton {
+  background-color: #6914ff;
+  font-size: 18px;
+  font-weight: 600;
+  width: 100%;
+  height: 44px;
+  border-radius: 200px;
+}
+
+.hamburgerLine {
+  background-color: #24076d;
+}
+
+.mobileAboutLink {
+  font-size: 18px;
+  color: #3c0ec9;
+  font-weight: 600;
+}
+
+.mobileDateTime {
+  font-size: 16px;
+  color: #3c0ec9;
+}

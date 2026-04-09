@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import styles from './sort-bar.module.css';
 
 interface SortBarProps {
   currentPage?: number;
@@ -32,33 +33,10 @@ export function SortBar({
   };
 
   return (
-    <div
-      className="flex items-center justify-between mx-auto"
-      style={{
-        maxWidth: '1242px',
-        width: '100%',
-        minHeight: '68px',
-        backgroundColor: '#FFFFFF',
-        borderRadius: '20px',
-        paddingLeft: '16px',
-        paddingRight: '16px',
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
-      }}
-    >
-      {/* Left side - Sort By */}
+    <div className={`flex items-center justify-between mx-auto ${styles.container}`}>
       <div className="flex items-center gap-4">
-        <span
-          style={{
-            fontFamily: 'inherit',
-            fontSize: '18px',
-            fontWeight: 600,
-            color: '#13043F',
-          }}
-        >
-          Sort By
-        </span>
+        <span className={styles.sortLabel}>Sort By</span>
 
-        {/* Dropdown */}
         <div className="relative">
           <button
             type="button"
@@ -69,17 +47,7 @@ export function SortBar({
             }}
             aria-expanded={isOpen}
             aria-haspopup="listbox"
-            className="flex items-center justify-between bg-white"
-            style={{
-              width: '181px',
-              height: '44px',
-              borderRadius: '100px',
-              border: '1px solid #E5E5E5',
-              paddingLeft: '16px',
-              paddingRight: '16px',
-              fontSize: '18px',
-              color: '#3B3B47',
-            }}
+            className={`flex items-center justify-between bg-white ${styles.dropdownButton}`}
           >
             <span>{sortBy}</span>
             <Image
@@ -95,12 +63,7 @@ export function SortBar({
             <div
               role="listbox"
               aria-label="Sort options"
-              className="absolute top-full left-0 mt-1 bg-white shadow-lg z-10"
-              style={{
-                width: '181px',
-                borderRadius: '8px',
-                border: '1px solid #E5E5E5',
-              }}
+              className={`absolute top-full left-0 mt-1 bg-white shadow-lg z-10 ${styles.dropdownMenu}`}
               onKeyDown={(e) => {
                 if (e.key === 'Escape') setIsOpen(false);
               }}
@@ -115,12 +78,8 @@ export function SortBar({
                   onKeyDown={(e) => {
                     if (e.key === 'Escape') setIsOpen(false);
                   }}
-                  className="w-full text-left px-4 py-2 hover:bg-gray-50"
-                  style={{
-                    fontSize: '18px',
-                    color: '#3B3B47',
-                    fontWeight: option === sortBy ? 600 : 400,
-                  }}
+                  className={`w-full text-left px-4 py-2 hover:bg-gray-50 ${styles.dropdownOption}`}
+                  style={{ fontWeight: option === sortBy ? 600 : 400 }}
                 >
                   {option}
                 </button>
@@ -130,13 +89,11 @@ export function SortBar({
         </div>
       </div>
 
-      {/* Right side - Pagination - only show if more than 1 page */}
       {
         <div className="hidden sm:flex items-center" style={{ gap: '24px' }}>
           {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
-            // Show pages around current page
             let start = Math.max(1, currentPage - 2);
-            let end = Math.min(totalPages, start + 4);
+            const end = Math.min(totalPages, start + 4);
             if (end - start < 4) {
               start = Math.max(1, end - 4);
             }
@@ -148,13 +105,8 @@ export function SortBar({
                 key={page}
                 type="button"
                 onClick={() => handlePageChange(page)}
-                style={{
-                  fontFamily: 'inherit',
-                  fontSize: '18px',
-                  fontWeight: page === currentPage ? 600 : 400,
-                  color: '#13043F',
-                  cursor: 'pointer',
-                }}
+                className={styles.pageNumber}
+                style={{ fontWeight: page === currentPage ? 600 : 400 }}
               >
                 {page}
               </button>
@@ -163,13 +115,7 @@ export function SortBar({
             <button
               type="button"
               onClick={() => handlePageChange(currentPage + 1)}
-              style={{
-                fontFamily: 'inherit',
-                fontSize: '18px',
-                fontWeight: 400,
-                color: '#13043F',
-                cursor: 'pointer',
-              }}
+              className={styles.nextLink}
             >
               Next
             </button>

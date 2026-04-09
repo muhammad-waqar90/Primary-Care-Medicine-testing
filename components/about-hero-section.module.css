@@ -1,0 +1,15 @@
+.hero {
+  max-width: 1392px;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+}
+
+.title {
+  color: #24076d;
+}
+
+.description {
+  color: #13043f;
+  max-width: 550px;
+}

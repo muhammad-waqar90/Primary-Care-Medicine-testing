@@ -1,0 +1,14 @@
+.heading {
+  font-size: 24px;
+  font-weight: 600;
+  color: #13043f;
+  margin-bottom: 24px;
+}
+
+.sectionButton {
+  font-size: 18px;
+  line-height: 1.4;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.2s ease;
+}

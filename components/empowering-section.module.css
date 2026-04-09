@@ -1,0 +1,15 @@
+.container {
+  max-width: 1392px;
+}
+
+.title {
+  color: #24076d;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.description {
+  color: #13043f;
+  font-weight: 400;
+  line-height: 1.6;
+}
