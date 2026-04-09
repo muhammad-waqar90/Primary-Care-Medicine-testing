@@ -66,9 +66,10 @@ export function CategoryCard({
       onMouseLeave={() => setIsHovered(false)}
     >
       <article
-        className="relative overflow-hidden w-full"
+        className="relative overflow-hidden"
         style={{
-          maxWidth: cardWidth,
+          width: cardWidth,
+          maxWidth: '100%',
           height: cardHeight,
           borderRadius: '12px',
           transition: 'all 300ms ease',

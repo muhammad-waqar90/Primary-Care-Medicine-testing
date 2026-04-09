@@ -44,8 +44,8 @@ export function ClinicalSection() {
           <div className="text-white text-center">Loading categories...</div>
         ) : (
           <div 
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 justify-items-center"
-            style={{ maxWidth: '1230px', margin: '0 auto' }}
+            className="flex flex-wrap justify-center"
+            style={{ gap: '20px', maxWidth: '1230px', margin: '0 auto' }}
           >
             {categories.map((category) => (
               <CategoryCard
