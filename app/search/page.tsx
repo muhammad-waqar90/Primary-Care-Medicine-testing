@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -7,9 +7,7 @@ import dynamic from 'next/dynamic';
 import { HeaderWithSearch } from '@/components/header-with-search';
 import { ErrorBoundary } from '@/components/error-boundary';
 
-const Footer = dynamic(
-  () => import('@/components/footer').then((mod) => mod.Footer)
-);
+const Footer = dynamic(() => import('@/components/footer').then((mod) => mod.Footer));
 import { searchPosts, WPPost } from '@/services/wordpress';
 import { decodeHtmlEntities, stripHtmlTags, formatDate } from '@/lib/utils';
 
@@ -44,6 +42,7 @@ function SearchContent() {
     <div className="min-h-screen flex flex-col">
       <HeaderWithSearch />
       <main
+        id="main-content"
         className="flex-1"
         style={{ background: 'linear-gradient(180deg, #EEECF0 0%, #FFFFFF 69%, #F3F3F3 100%)' }}
       >
@@ -60,7 +59,9 @@ function SearchContent() {
               Search Results
             </h1>
             <p style={{ fontSize: '16px', color: '#13043F', marginBottom: '40px' }}>
-              {loading ? 'Searching...' : `${results.length} result${results.length !== 1 ? 's' : ''} for "${query}"`}
+              {loading
+                ? 'Searching...'
+                : `${results.length} result${results.length !== 1 ? 's' : ''} for "${query}"`}
             </p>
 
             {!loading && results.length === 0 && query && (
@@ -70,10 +71,7 @@ function SearchContent() {
             )}
 
             {results.map((post) => (
-              <div
-                key={post.id}
-                style={{ borderBottom: '1px solid #13043F', padding: '24px 0' }}
-              >
+              <div key={post.id} style={{ borderBottom: '1px solid #13043F', padding: '24px 0' }}>
                 <Link
                   href={`/articles/${post.slug}`}
                   style={{
@@ -107,7 +105,9 @@ function SearchContent() {
 export default function SearchPage() {
   return (
     <ErrorBoundary>
-      <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+      <Suspense
+        fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}
+      >
         <SearchContent />
       </Suspense>
     </ErrorBoundary>

@@ -12,16 +12,8 @@ function sanitiseHtml(html: string): string {
   if (typeof window === 'undefined') return html;
   return DOMPurify.sanitize(html, {
     ADD_TAGS: ['iframe'],
-    ADD_ATTR: [
-      'allow',
-      'allowfullscreen',
-      'frameborder',
-      'scrolling',
-      'target',
-      'loading',
-    ],
-    ALLOWED_URI_REGEXP:
-      /^(?:(?:https?|mailto):|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i,
+    ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'scrolling', 'target', 'loading'],
+    ALLOWED_URI_REGEXP: /^(?:(?:https?|mailto):|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i,
   });
 }
 
@@ -33,10 +25,12 @@ export function SectionAccordion({
   onToggle,
 }: SectionAccordionProps) {
   return (
-    <div id={id} style={{ borderBottom: '1px solid #13043F' }}>
+    <div id={id} role="region" style={{ borderBottom: '1px solid #13043F' }}>
       <button
         type="button"
         onClick={onToggle}
+        aria-expanded={isExpanded}
+        aria-controls={`${id}-content`}
         className="flex items-center justify-between w-full text-left"
         style={{ padding: '24px 0', cursor: 'pointer' }}
       >
@@ -65,6 +59,9 @@ export function SectionAccordion({
 
       {isExpanded && (
         <div
+          id={`${id}-content`}
+          role="region"
+          aria-labelledby={`${id}-trigger`}
           className="article-content"
           style={{
             paddingBottom: '24px',

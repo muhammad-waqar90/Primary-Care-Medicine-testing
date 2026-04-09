@@ -70,6 +70,7 @@ export function ArticlePageContent({
       <HeaderWithSearch />
 
       <main
+        id="main-content"
         className="flex-1"
         style={{
           background: 'linear-gradient(180deg, #EEECF0 0%, #FFFFFF 69%, #F3F3F3 100%)',
@@ -81,7 +82,7 @@ export function ArticlePageContent({
             style={{ width: '1392px', maxWidth: '100%' }}
           >
             {/* Left Sidebars */}
-            <div className="hidden md:flex flex-col gap-6 lg:min-w-[280px] lg:max-w-[320px]">
+            <aside className="hidden md:flex flex-col gap-6 lg:min-w-[280px] lg:max-w-[320px]">
               <ErrorBoundary>
                 <TableOfContentsSidebar
                   sections={sections.map((s) => ({
@@ -95,11 +96,11 @@ export function ArticlePageContent({
               <ErrorBoundary>
                 <ArticleCategorySidebar currentArticle={articleTitle} categoryId={categoryId} />
               </ErrorBoundary>
-            </div>
+            </aside>
 
             {/* Article Content */}
             <ErrorBoundary>
-              <div
+              <article
                 className="flex-1"
                 style={{ '--accent-colour': accentColour } as React.CSSProperties}
               >
@@ -120,7 +121,7 @@ export function ArticlePageContent({
                     onToggle={() => toggleSection(section.id)}
                   />
                 ))}
-              </div>
+              </article>
             </ErrorBoundary>
           </div>
         </div>

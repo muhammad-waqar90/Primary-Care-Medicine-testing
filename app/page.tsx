@@ -14,16 +14,14 @@ const AdministrationSection = dynamic(
   { loading: () => <div className="text-center py-12">Loading...</div> }
 );
 
-const Footer = dynamic(
-  () => import('@/components/footer').then((mod) => mod.Footer)
-);
+const Footer = dynamic(() => import('@/components/footer').then((mod) => mod.Footer));
 
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <ErrorBoundary>
           <HeroSection />
         </ErrorBoundary>

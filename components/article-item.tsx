@@ -20,10 +20,7 @@ export function ArticleItem({
   onToggle,
 }: ArticleItemProps) {
   return (
-    <div
-      className="py-6"
-      style={{ borderBottom: '1px solid #13043F' }}
-    >
+    <article className="py-6" style={{ borderBottom: '1px solid #13043F' }}>
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1">
           <Link
@@ -63,8 +60,7 @@ export function ArticleItem({
                   marginBottom: '12px',
                 }}
               >
-                <span style={{ fontWeight: 700 }}>Published:</span>{' '}
-                {publishedDate}
+                <span style={{ fontWeight: 700 }}>Published:</span> {publishedDate}
               </p>
 
               <p
@@ -93,6 +89,8 @@ export function ArticleItem({
         <button
           type="button"
           onClick={onToggle}
+          aria-expanded={isExpanded}
+          aria-label={isExpanded ? `Collapse ${title}` : `Expand ${title}`}
           className="shrink-0 flex items-center justify-center"
           style={{
             width: '24px',
@@ -106,6 +104,6 @@ export function ArticleItem({
           {isExpanded ? '−' : '+'}
         </button>
       </div>
-    </div>
+    </article>
   );
 }
