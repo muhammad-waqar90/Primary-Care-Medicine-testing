@@ -7,19 +7,21 @@ import { useRouter } from 'next/navigation';
 
 export function HeaderWithSearch() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const router = useRouter();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
       router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+      setIsMobileMenuOpen(false);
     }
   };
 
   return (
     <header className="sticky top-0 z-50 bg-white">
-      <div 
-        className="mx-auto px-6 py-4 flex items-center justify-between"
+      <div
+        className="mx-auto px-4 sm:px-6 py-4 flex items-center justify-between"
         style={{ maxWidth: '1392px' }}
       >
         {/* Logo */}
@@ -29,13 +31,13 @@ export function HeaderWithSearch() {
             alt="PrimaryCare Medicine"
             width={180}
             height={60}
-            className="h-14 w-auto"
+            className="h-10 sm:h-14 w-auto"
             priority
           />
         </Link>
 
-        {/* Search Bar */}
-        <form 
+        {/* Desktop Search Bar */}
+        <form
           onSubmit={handleSearch}
           className="hidden md:flex items-center"
           style={{
@@ -43,8 +45,6 @@ export function HeaderWithSearch() {
             height: '44px',
             borderRadius: '100px',
             border: '1px solid #E5E5E5',
-            backgroundColor: '#FFFFFF',
-            position: 'relative',
           }}
         >
           <input
@@ -52,14 +52,13 @@ export function HeaderWithSearch() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="What are you looking for?"
-            className="outline-none bg-transparent"
+            aria-label="Search articles"
+            className="outline-none bg-transparent flex-1"
             style={{
-              width: '241px',
               height: '44px',
               paddingLeft: '20px',
               paddingRight: '10px',
-              fontFamily: 'inherit',
-              fontSize: '18px',
+              fontSize: '16px',
               color: '#3B3B47',
             }}
           />
@@ -73,7 +72,6 @@ export function HeaderWithSearch() {
               borderRadius: '100px',
               fontSize: '19px',
               fontWeight: 600,
-              fontFamily: 'inherit',
             }}
           >
             Search
@@ -87,8 +85,8 @@ export function HeaderWithSearch() {
           </button>
         </form>
 
-        {/* Navigation */}
-        <nav className="flex items-center gap-6">
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-6">
           <Link
             href="/about"
             className="hover:opacity-80 transition-opacity"
@@ -112,7 +110,113 @@ export function HeaderWithSearch() {
             Contents
           </Link>
         </nav>
+
+        {/* Mobile Hamburger */}
+        <button
+          type="button"
+          className="md:hidden flex flex-col justify-center gap-1.5"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle menu"
+          aria-expanded={isMobileMenuOpen}
+          style={{ width: '32px', height: '32px' }}
+        >
+          <span
+            className="block w-6 h-0.5 transition-transform"
+            style={{
+              backgroundColor: '#24076D',
+              transform: isMobileMenuOpen
+                ? 'rotate(45deg) translateY(4px)'
+                : 'none',
+            }}
+          />
+          <span
+            className="block w-6 h-0.5 transition-opacity"
+            style={{
+              backgroundColor: '#24076D',
+              opacity: isMobileMenuOpen ? 0 : 1,
+            }}
+          />
+          <span
+            className="block w-6 h-0.5 transition-transform"
+            style={{
+              backgroundColor: '#24076D',
+              transform: isMobileMenuOpen
+                ? 'rotate(-45deg) translateY(-4px)'
+                : 'none',
+            }}
+          />
+        </button>
       </div>
+
+      {/* Mobile Menu */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-white border-t border-gray-100 px-4 py-6">
+          {/* Mobile Search */}
+          <form
+            onSubmit={handleSearch}
+            className="flex items-center mb-4"
+            style={{
+              height: '44px',
+              borderRadius: '100px',
+              border: '1px solid #E5E5E5',
+            }}
+          >
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="What are you looking for?"
+              aria-label="Search articles"
+              className="outline-none bg-transparent flex-1"
+              style={{
+                height: '44px',
+                paddingLeft: '20px',
+                fontSize: '16px',
+                color: '#3B3B47',
+              }}
+            />
+            <button
+              type="submit"
+              className="flex items-center justify-center gap-2 text-white shrink-0"
+              style={{
+                width: '100px',
+                height: '44px',
+                backgroundColor: '#6914FF',
+                borderRadius: '100px',
+                fontSize: '16px',
+                fontWeight: 600,
+              }}
+            >
+              Search
+            </button>
+          </form>
+
+          <nav className="flex flex-col gap-4">
+            <Link
+              href="/about"
+              onClick={() => setIsMobileMenuOpen(false)}
+              style={{ fontSize: '18px', color: '#3C0EC9', fontWeight: 600 }}
+            >
+              About Us
+            </Link>
+            <Link
+              href="/contents"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="text-white flex items-center justify-center"
+              style={{
+                backgroundColor: '#6914FF',
+                fontSize: '18px',
+                fontWeight: 600,
+                width: '100%',
+                height: '44px',
+                borderRadius: '200px',
+              }}
+            >
+              Contents
+            </Link>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

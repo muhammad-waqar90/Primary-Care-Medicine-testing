@@ -3,12 +3,12 @@ import Image from 'next/image';
 
 export function Footer() {
   return (
-    <footer 
-      className="w-full bg-[#24076D]"
-      style={{ height: '224px' }}
-    >
-      <div className="mx-auto px-4 h-full flex items-center justify-between" style={{ maxWidth: '1392px' }}>
-        {/* Left: Logo */}
+    <footer className="w-full bg-[#24076D]">
+      <div
+        className="mx-auto px-4 py-8 md:py-0 flex flex-col md:flex-row items-center md:justify-between gap-6 md:gap-0"
+        style={{ maxWidth: '1392px', minHeight: '224px' }}
+      >
+        {/* Logo */}
         <div className="flex-shrink-0">
           <Link href="/">
             <Image
@@ -21,30 +21,18 @@ export function Footer() {
           </Link>
         </div>
 
-        {/* Centre: Links and Copyright */}
-        <div 
-          className="flex flex-col items-center gap-2"
-          style={{ fontFamily: 'inherit' }}
-        >
+        {/* Links and Copyright */}
+        <div className="flex flex-col items-center gap-2">
           <nav className="flex items-center gap-6 text-[14px] font-medium text-white">
-            <Link
-              href="/terms"
-              className="hover:opacity-80 transition-opacity"
-            >
+            <Link href="/terms" className="hover:opacity-80 transition-opacity">
               Terms
             </Link>
             <span>|</span>
-            <Link
-              href="/privacy"
-              className="hover:opacity-80 transition-opacity"
-            >
+            <Link href="/privacy" className="hover:opacity-80 transition-opacity">
               Privacy
             </Link>
             <span>|</span>
-            <Link
-              href="/cookies"
-              className="hover:opacity-80 transition-opacity"
-            >
+            <Link href="/cookies" className="hover:opacity-80 transition-opacity">
               Cookies
             </Link>
           </nav>
@@ -53,11 +41,8 @@ export function Footer() {
           </p>
         </div>
 
-        {/* Right: Follow Us and Social Icons */}
-        <div 
-          className="flex items-center gap-4"
-          style={{ fontFamily: 'inherit' }}
-        >
+        {/* Social Icons */}
+        <div className="flex items-center gap-4">
           <span className="text-[14px] font-medium text-white">Follow Us</span>
           <div className="flex items-center gap-3">
             <Link
