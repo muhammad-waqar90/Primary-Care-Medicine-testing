@@ -1,10 +1,22 @@
+import dynamic from 'next/dynamic';
 import { Header } from '@/components/header';
 import { HeroSection } from '@/components/hero-section';
 import { BrowseSectionsHeader } from '@/components/browse-sections-header';
-import { ClinicalSection } from '@/components/clinical-section';
-import { AdministrationSection } from '@/components/administration-section';
-import { Footer } from '@/components/footer';
 import { ErrorBoundary } from '@/components/error-boundary';
+
+const ClinicalSection = dynamic(
+  () => import('@/components/clinical-section').then((mod) => mod.ClinicalSection),
+  { loading: () => <div className="text-center py-12">Loading...</div> }
+);
+
+const AdministrationSection = dynamic(
+  () => import('@/components/administration-section').then((mod) => mod.AdministrationSection),
+  { loading: () => <div className="text-center py-12">Loading...</div> }
+);
+
+const Footer = dynamic(
+  () => import('@/components/footer').then((mod) => mod.Footer)
+);
 
 export default function Home() {
   return (

@@ -3,9 +3,13 @@
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { HeaderWithSearch } from '@/components/header-with-search';
-import { Footer } from '@/components/footer';
 import { ErrorBoundary } from '@/components/error-boundary';
+
+const Footer = dynamic(
+  () => import('@/components/footer').then((mod) => mod.Footer)
+);
 import { searchPosts, WPPost } from '@/services/wordpress';
 import { decodeHtmlEntities, stripHtmlTags, formatDate } from '@/lib/utils';
 

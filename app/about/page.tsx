@@ -1,10 +1,24 @@
+import dynamic from 'next/dynamic';
 import { Header } from '@/components/header';
 import { AboutHeroSection } from '@/components/about-hero-section';
-import { EmpoweringSection } from '@/components/empowering-section';
-import { GetInTouchSection } from '@/components/get-in-touch-section';
-import { NewsletterSection } from '@/components/newsletter-section';
-import { Footer } from '@/components/footer';
 import { ErrorBoundary } from '@/components/error-boundary';
+
+const EmpoweringSection = dynamic(
+  () => import('@/components/empowering-section').then((mod) => mod.EmpoweringSection),
+  { loading: () => <div className="text-center py-12">Loading...</div> }
+);
+
+const NewsletterSection = dynamic(
+  () => import('@/components/newsletter-section').then((mod) => mod.NewsletterSection)
+);
+
+const GetInTouchSection = dynamic(
+  () => import('@/components/get-in-touch-section').then((mod) => mod.GetInTouchSection)
+);
+
+const Footer = dynamic(
+  () => import('@/components/footer').then((mod) => mod.Footer)
+);
 
 export default function AboutPage() {
   return (

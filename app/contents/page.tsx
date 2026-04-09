@@ -2,15 +2,25 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import { HeaderWithSearch } from '@/components/header-with-search';
 import { CategoryHeroSection } from '@/components/category-hero-section';
 import { SortBar } from '@/components/sort-bar';
-import { SectionsSidebar } from '@/components/sections-sidebar';
-import { ArticleList } from '@/components/article-list';
-import { Footer } from '@/components/footer';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { fetchCategories as fetchWPCategories, WPCategory } from '@/services/wordpress';
 import { decodeHtmlEntities } from '@/lib/utils';
+
+const SectionsSidebar = dynamic(
+  () => import('@/components/sections-sidebar').then((mod) => mod.SectionsSidebar)
+);
+
+const ArticleList = dynamic(
+  () => import('@/components/article-list').then((mod) => mod.ArticleList)
+);
+
+const Footer = dynamic(
+  () => import('@/components/footer').then((mod) => mod.Footer)
+);
 
 function ContentsPageContent() {
   const searchParams = useSearchParams();

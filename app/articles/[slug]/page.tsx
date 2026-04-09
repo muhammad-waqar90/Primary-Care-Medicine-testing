@@ -2,14 +2,24 @@
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import { HeaderWithSearch } from '@/components/header-with-search';
-import { TableOfContentsSidebar } from '@/components/table-of-contents-sidebar';
-import { ArticleCategorySidebar } from '@/components/article-category-sidebar';
 import { SectionAccordion } from '@/components/section-accordion';
-import { Footer } from '@/components/footer';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { fetchPostBySlug, fetchCategoryById, WPPost } from '@/services/wordpress';
 import { decodeHtmlEntities } from '@/lib/utils';
+
+const TableOfContentsSidebar = dynamic(
+  () => import('@/components/table-of-contents-sidebar').then((mod) => mod.TableOfContentsSidebar)
+);
+
+const ArticleCategorySidebar = dynamic(
+  () => import('@/components/article-category-sidebar').then((mod) => mod.ArticleCategorySidebar)
+);
+
+const Footer = dynamic(
+  () => import('@/components/footer').then((mod) => mod.Footer)
+);
 
 interface SubHeading {
   id: string;
