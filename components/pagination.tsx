@@ -42,11 +42,11 @@ export function Pagination({
 
   return (
     <div
-      className="flex items-center justify-center"
+      className="flex flex-col sm:flex-row items-center justify-center"
       style={{
         marginTop: '48px',
         marginBottom: '48px',
-        gap: '32px',
+        gap: '16px',
       }}
     >
       <button
@@ -55,11 +55,11 @@ export function Pagination({
         disabled={currentPage === 1}
         className="flex items-center justify-center gap-2"
         style={{
-          width: '206px',
+          width: '180px',
           height: '46px',
           backgroundColor: currentPage === 1 ? '#9CA3AF' : '#24076D',
           borderRadius: '100px',
-          fontSize: '19px',
+          fontSize: '16px',
           color: '#FFFFFF',
           cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
         }}
@@ -79,7 +79,12 @@ export function Pagination({
         Previous Articles
       </button>
 
-      <div className="flex items-center" style={{ gap: '24px' }}>
+      {/* Mobile page indicator */}
+      <span className="sm:hidden text-[14px]" style={{ color: '#13043F' }}>
+        Page {currentPage} of {totalPages}
+      </span>
+
+      <div className="hidden sm:flex items-center" style={{ gap: '24px' }}>
         {getPageNumbers(currentPage, totalPages).map((page) => (
           <button
             key={page}
@@ -103,12 +108,12 @@ export function Pagination({
         disabled={currentPage === totalPages}
         className="flex items-center justify-center gap-2"
         style={{
-          width: '206px',
+          width: '180px',
           height: '46px',
           backgroundColor:
             currentPage === totalPages ? '#9CA3AF' : '#24076D',
           borderRadius: '100px',
-          fontSize: '19px',
+          fontSize: '16px',
           color: '#FFFFFF',
           cursor:
             currentPage === totalPages ? 'not-allowed' : 'pointer',

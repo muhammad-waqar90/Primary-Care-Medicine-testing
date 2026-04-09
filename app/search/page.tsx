@@ -48,10 +48,10 @@ function SearchContent() {
         style={{ background: 'linear-gradient(180deg, #EEECF0 0%, #FFFFFF 69%, #F3F3F3 100%)' }}
       >
         <div className="flex justify-center px-4 py-12">
-          <div style={{ width: '1242px', maxWidth: '100%' }}>
+          <div style={{ maxWidth: '1392px', width: '100%' }}>
             <h1
+              className="text-[28px] sm:text-[36px] lg:text-[40px]"
               style={{
-                fontSize: '40px',
                 fontWeight: 400,
                 color: '#24076D',
                 marginBottom: '8px',

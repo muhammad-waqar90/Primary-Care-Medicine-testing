@@ -70,18 +70,17 @@ export function GetInTouchSection() {
 
   return (
     <section
-      className="w-full bg-white"
-      style={{ height: "700px" }}
+      className="w-full bg-white py-10 sm:py-16"
     >
       <div
-        className="container mx-auto px-4 h-full flex items-center"
+        className="mx-auto px-4 flex items-center"
         style={{ maxWidth: "1392px" }}
       >
-        <div className="flex items-center justify-between w-full gap-12">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between w-full gap-8 md:gap-12">
           {/* Left Column - Text and Social Icons */}
-          <div className="flex flex-col" style={{ maxWidth: "500px" }}>
+          <div className="flex flex-col w-full md:w-auto" style={{ maxWidth: "500px" }}>
             <h2
-              className="font-sans"
+              className="text-[36px] sm:text-[45px] lg:text-[55px]"
               style={{
                 fontSize: "55px",
                 color: "#24076D",
@@ -155,19 +154,17 @@ export function GetInTouchSection() {
 
           {/* Right Column - Contact Form Card */}
           <div
-            className="bg-white rounded-[20px]"
+            className="bg-white rounded-[20px] w-full md:w-auto"
             style={{
-              width: "610px",
-              height: "530px",
+              maxWidth: "610px",
               boxShadow: "0 4px 20px rgba(0, 0, 0, 0.08)",
               border: "1px solid rgba(0, 0, 0, 0.05)",
-              padding: "48px",
+              padding: "24px",
             }}
           >
             <h3
-              className="font-sans"
+              className="text-[24px] sm:text-[30px]"
               style={{
-                fontSize: "30px",
                 color: "#24076D",
                 marginBottom: "40px",
               }}

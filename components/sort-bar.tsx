@@ -41,13 +41,13 @@ export function SortBar({
     <div 
       className="flex items-center justify-between mx-auto"
       style={{
-        width: '1242px',
-        height: '68px',
-        maxWidth: '100%',
+        maxWidth: '1242px',
+        width: '100%',
+        minHeight: '68px',
         backgroundColor: '#FFFFFF',
         borderRadius: '20px',
-        paddingLeft: '24px',
-        paddingRight: '24px',
+        paddingLeft: '16px',
+        paddingRight: '16px',
         boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
       }}
     >
@@ -124,7 +124,7 @@ export function SortBar({
 
       {/* Right side - Pagination - only show if more than 1 page */}
       {(
-        <div className="flex items-center" style={{ gap: '24px' }}>
+        <div className="hidden sm:flex items-center" style={{ gap: '24px' }}>
           {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
             // Show pages around current page
             let start = Math.max(1, currentPage - 2);

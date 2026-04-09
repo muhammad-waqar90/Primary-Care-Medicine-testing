@@ -38,25 +38,21 @@ export function NewsletterSection() {
     <section
       className="w-full"
       style={{
-        height: "232px",
+        minHeight: "232px",
         backgroundImage: "url('/images/newsletter-bg.png')",
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
     >
-      <div className="mx-auto px-4 h-full flex flex-col justify-center" style={{ maxWidth: '1392px' }}>
+      <div className="mx-auto px-4 py-8 sm:py-0 h-full flex flex-col justify-center" style={{ maxWidth: '1392px', minHeight: '232px' }}>
         <h2
-          className="text-white mb-6"
-          style={{
-            fontFamily: 'inherit',
-            fontSize: "30px",
-            fontWeight: 400,
-          }}
+          className="text-white mb-4 sm:mb-6 text-[22px] sm:text-[26px] lg:text-[30px]"
+          style={{ fontWeight: 400 }}
         >
           Never miss an update, subscribe to our newsletter.
         </h2>
 
-        <form onSubmit={handleSubmit} className="flex items-center gap-6" noValidate>
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6" noValidate>
           {/* Honeypot */}
           <input
             type="text"
@@ -82,7 +78,7 @@ export function NewsletterSection() {
                 fontFamily: 'inherit',
                 fontSize: "19px",
                 fontWeight: 400,
-                width: "400px",
+                maxWidth: "400px", width: "100%",
               }}
             />
             {error && (
