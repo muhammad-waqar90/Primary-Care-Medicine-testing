@@ -35,7 +35,6 @@ export function ArticleCategorySidebar({
           slug: p.slug,
         })));
       } catch (error) {
-        console.error('Error fetching sidebar data:', error);
       }
     }
 

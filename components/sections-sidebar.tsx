@@ -45,7 +45,6 @@ export function SectionsSidebar({
           onSectionChange?.(subs[0].slug, subs[0].name);
         }
       } catch (error) {
-        console.error('Error fetching subcategories:', error);
       } finally {
         setLoading(false);
       }

@@ -2,24 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import DOMPurify from 'dompurify';
 import { HeaderWithSearch } from '@/components/header-with-search';
 import { TableOfContentsSidebar } from '@/components/table-of-contents-sidebar';
 import { ArticleCategorySidebar } from '@/components/article-category-sidebar';
+import { SectionAccordion } from '@/components/section-accordion';
 import { Footer } from '@/components/footer';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { fetchPostBySlug, fetchCategoryById, WPPost } from '@/services/wordpress';
 import { decodeHtmlEntities } from '@/lib/utils';
-
-// Sanitise HTML content from WordPress to prevent XSS
-function sanitiseHtml(html: string): string {
-  if (typeof window === 'undefined') return html;
-  return DOMPurify.sanitize(html, {
-    ADD_TAGS: ['iframe'],
-    ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'scrolling', 'target', 'loading'],
-    ALLOWED_URI_REGEXP: /^(?:(?:https?|mailto):|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i,
-  });
-}
 
 interface SubHeading {
   id: string;
@@ -99,7 +89,6 @@ export default function ArticlePage() {
           }
         }
       } catch (error) {
-        console.error('Error fetching post:', error);
       } finally {
         setLoading(false);
       }
@@ -205,60 +194,16 @@ export default function ArticlePage() {
               </h1>
 
               {/* Expandable Sections */}
-              {sections.map((section) => {
-                const isExpanded = expandedIds.has(section.id);
-                return (
-                  <div
-                    key={section.id}
-                    id={section.id}
-                    style={{ borderBottom: '1px solid #13043F' }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => toggleSection(section.id)}
-                      className="flex items-center justify-between w-full text-left"
-                      style={{ padding: '24px 0', cursor: 'pointer' }}
-                    >
-                      <span
-                        style={{
-                          fontFamily: 'inherit',
-                          fontSize: '19px',
-                          fontWeight: 600,
-                          color: '#24076D',
-                          lineHeight: '1.4',
-                        }}
-                      >
-                        {section.title}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: '24px',
-                          color: '#13043F',
-                          fontWeight: 300,
-                          flexShrink: 0,
-                          marginLeft: '16px',
-                        }}
-                      >
-                        {isExpanded ? '−' : '+'}
-                      </span>
-                    </button>
-
-                    {isExpanded && (
-                      <div
-                        className="article-content"
-                        style={{
-                          paddingBottom: '24px',
-                          fontFamily: 'inherit',
-                          fontSize: '16px',
-                          lineHeight: '1.7',
-                          color: '#13043F',
-                        }}
-                        dangerouslySetInnerHTML={{ __html: sanitiseHtml(section.content) }}
-                      />
-                    )}
-                  </div>
-                );
-              })}
+              {sections.map((section) => (
+                <SectionAccordion
+                  key={section.id}
+                  id={section.id}
+                  title={section.title}
+                  content={section.content}
+                  isExpanded={expandedIds.has(section.id)}
+                  onToggle={() => toggleSection(section.id)}
+                />
+              ))}
             </div>
             </ErrorBoundary>
           </div>

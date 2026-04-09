@@ -19,7 +19,6 @@ export function ClinicalSection() {
           .map((cat) => transformCategory(cat, 'clinical'));
         setCategories(clinicalCategories);
       } catch (error) {
-        console.error('Failed to fetch clinical categories:', error);
       } finally {
         setLoading(false);
       }

@@ -19,7 +19,6 @@ export function AdministrationSection() {
           .map((cat) => transformCategory(cat, 'administration'));
         setCategories(adminCategories);
       } catch (error) {
-        console.error('Failed to fetch administration categories:', error);
       } finally {
         setLoading(false);
       }

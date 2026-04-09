@@ -28,7 +28,6 @@ function SearchContent() {
         const data = await searchPosts(query);
         setResults(data);
       } catch (error) {
-        console.error('Error searching:', error);
       } finally {
         setLoading(false);
       }
