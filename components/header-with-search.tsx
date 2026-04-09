@@ -124,9 +124,7 @@ export function HeaderWithSearch() {
             className="block w-6 h-0.5 transition-transform"
             style={{
               backgroundColor: '#24076D',
-              transform: isMobileMenuOpen
-                ? 'rotate(45deg) translateY(4px)'
-                : 'none',
+              transform: isMobileMenuOpen ? 'rotate(45deg) translateY(4px)' : 'none',
             }}
           />
           <span
@@ -140,9 +138,7 @@ export function HeaderWithSearch() {
             className="block w-6 h-0.5 transition-transform"
             style={{
               backgroundColor: '#24076D',
-              transform: isMobileMenuOpen
-                ? 'rotate(-45deg) translateY(-4px)'
-                : 'none',
+              transform: isMobileMenuOpen ? 'rotate(-45deg) translateY(-4px)' : 'none',
             }}
           />
         </button>

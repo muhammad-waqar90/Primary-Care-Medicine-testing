@@ -1,37 +1,39 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import { useState } from "react";
+import Image from 'next/image';
+import { useState } from 'react';
 
 export function GetInTouchSection() {
   const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    message: "",
+    fullName: '',
+    email: '',
+    message: '',
   });
-  const [honeypot, setHoneypot] = useState("");
+  const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>(
+    'idle'
+  );
 
   const validateForm = (): boolean => {
     const newErrors: Record<string, string> = {};
 
     if (!formData.fullName.trim()) {
-      newErrors.fullName = "Full name is required";
+      newErrors.fullName = 'Full name is required';
     } else if (formData.fullName.trim().length < 2) {
-      newErrors.fullName = "Full name must be at least 2 characters";
+      newErrors.fullName = 'Full name must be at least 2 characters';
     }
 
     if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
+      newErrors.email = 'Email is required';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Please enter a valid email address";
+      newErrors.email = 'Please enter a valid email address';
     }
 
     if (!formData.message.trim()) {
-      newErrors.message = "Message is required";
+      newErrors.message = 'Message is required';
     } else if (formData.message.trim().length < 10) {
-      newErrors.message = "Message must be at least 10 characters";
+      newErrors.message = 'Message must be at least 10 characters';
     }
 
     setErrors(newErrors);
@@ -52,40 +54,33 @@ export function GetInTouchSection() {
     // For now, simulate submission
     setTimeout(() => {
       setSubmitStatus('success');
-      setFormData({ fullName: "", email: "", message: "" });
+      setFormData({ fullName: '', email: '', message: '' });
       setErrors({});
     }, 1000);
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
     // Clear error on change
     if (errors[name]) {
-      setErrors({ ...errors, [name]: "" });
+      setErrors({ ...errors, [name]: '' });
     }
   };
 
   return (
-    <section
-      className="w-full bg-white py-10 sm:py-16"
-    >
-      <div
-        className="mx-auto px-4 flex items-center"
-        style={{ maxWidth: "1392px" }}
-      >
+    <section className="w-full bg-white py-10 sm:py-16">
+      <div className="mx-auto px-4 flex items-center" style={{ maxWidth: '1392px' }}>
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between w-full gap-8 md:gap-12">
           {/* Left Column - Text and Social Icons */}
-          <div className="flex flex-col w-full md:w-auto" style={{ maxWidth: "500px" }}>
+          <div className="flex flex-col w-full md:w-auto" style={{ maxWidth: '500px' }}>
             <h2
               className="text-[36px] sm:text-[45px] lg:text-[55px]"
               style={{
-                fontSize: "55px",
-                color: "#24076D",
+                fontSize: '55px',
+                color: '#24076D',
                 lineHeight: 1.2,
-                marginBottom: "24px",
+                marginBottom: '24px',
               }}
             >
               Get in Touch
@@ -94,15 +89,14 @@ export function GetInTouchSection() {
             <p
               className="font-sans"
               style={{
-                fontSize: "19px",
-                color: "#13043F",
+                fontSize: '19px',
+                color: '#13043F',
                 lineHeight: 1.6,
-                marginBottom: "32px",
+                marginBottom: '32px',
               }}
             >
-              Have a question or need support? Our team is here to help you
-              navigate our resources and ensure you have everything you need to
-              thrive in your role.
+              Have a question or need support? Our team is here to help you navigate our resources
+              and ensure you have everything you need to thrive in your role.
             </p>
 
             {/* Social Icons */}
@@ -121,12 +115,7 @@ export function GetInTouchSection() {
                   className="w-auto h-[40px]"
                 />
               </a>
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X"
-              >
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">
                 <Image
                   src="/images/icon-x-dark.png"
                   alt="X"
@@ -156,17 +145,17 @@ export function GetInTouchSection() {
           <div
             className="bg-white rounded-[20px] w-full md:w-auto"
             style={{
-              maxWidth: "610px",
-              boxShadow: "0 4px 20px rgba(0, 0, 0, 0.08)",
-              border: "1px solid rgba(0, 0, 0, 0.05)",
-              padding: "24px",
+              maxWidth: '610px',
+              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
+              border: '1px solid rgba(0, 0, 0, 0.05)',
+              padding: '24px',
             }}
           >
             <h3
               className="text-[24px] sm:text-[30px]"
               style={{
-                color: "#24076D",
-                marginBottom: "40px",
+                color: '#24076D',
+                marginBottom: '40px',
               }}
             >
               Contact Us
@@ -199,14 +188,16 @@ export function GetInTouchSection() {
                   aria-invalid={!!errors.fullName}
                   className="w-full bg-transparent font-sans outline-none"
                   style={{
-                    fontSize: "19px",
-                    color: "#13043F",
-                    borderBottom: errors.fullName ? "2px solid #E46159" : "1px solid #13043F",
-                    paddingBottom: "12px",
+                    fontSize: '19px',
+                    color: '#13043F',
+                    borderBottom: errors.fullName ? '2px solid #E46159' : '1px solid #13043F',
+                    paddingBottom: '12px',
                   }}
                 />
                 {errors.fullName && (
-                  <p style={{ color: '#E46159', fontSize: '13px', marginTop: '4px' }}>{errors.fullName}</p>
+                  <p style={{ color: '#E46159', fontSize: '13px', marginTop: '4px' }}>
+                    {errors.fullName}
+                  </p>
                 )}
               </div>
 
@@ -223,14 +214,16 @@ export function GetInTouchSection() {
                   aria-invalid={!!errors.email}
                   className="w-full bg-transparent font-sans outline-none"
                   style={{
-                    fontSize: "19px",
-                    color: "#13043F",
-                    borderBottom: errors.email ? "2px solid #E46159" : "1px solid #13043F",
-                    paddingBottom: "12px",
+                    fontSize: '19px',
+                    color: '#13043F',
+                    borderBottom: errors.email ? '2px solid #E46159' : '1px solid #13043F',
+                    paddingBottom: '12px',
                   }}
                 />
                 {errors.email && (
-                  <p style={{ color: '#E46159', fontSize: '13px', marginTop: '4px' }}>{errors.email}</p>
+                  <p style={{ color: '#E46159', fontSize: '13px', marginTop: '4px' }}>
+                    {errors.email}
+                  </p>
                 )}
               </div>
 
@@ -248,14 +241,16 @@ export function GetInTouchSection() {
                   aria-invalid={!!errors.message}
                   className="w-full bg-transparent font-sans outline-none resize-none"
                   style={{
-                    fontSize: "19px",
-                    color: "#13043F",
-                    borderBottom: errors.message ? "2px solid #E46159" : "1px solid #13043F",
-                    paddingBottom: "12px",
+                    fontSize: '19px',
+                    color: '#13043F',
+                    borderBottom: errors.message ? '2px solid #E46159' : '1px solid #13043F',
+                    paddingBottom: '12px',
                   }}
                 />
                 {errors.message && (
-                  <p style={{ color: '#E46159', fontSize: '13px', marginTop: '4px' }}>{errors.message}</p>
+                  <p style={{ color: '#E46159', fontSize: '13px', marginTop: '4px' }}>
+                    {errors.message}
+                  </p>
                 )}
               </div>
 
@@ -273,12 +268,12 @@ export function GetInTouchSection() {
                   disabled={submitStatus === 'submitting'}
                   className="text-white font-sans flex items-center justify-center"
                   style={{
-                    backgroundColor: submitStatus === 'submitting' ? '#9CA3AF' : "#6914FF",
-                    fontSize: "19px",
+                    backgroundColor: submitStatus === 'submitting' ? '#9CA3AF' : '#6914FF',
+                    fontSize: '19px',
                     fontWeight: 600,
-                    width: "187px",
-                    height: "44px",
-                    borderRadius: "200px",
+                    width: '187px',
+                    height: '44px',
+                    borderRadius: '200px',
                   }}
                 >
                   Send Message

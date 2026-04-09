@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 interface SubHeading {
   id: string;
@@ -16,7 +16,10 @@ interface TableOfContentsSidebarProps {
   onSectionClick?: (id: string) => void;
 }
 
-export function TableOfContentsSidebar({ sections = [], onSectionClick }: TableOfContentsSidebarProps) {
+export function TableOfContentsSidebar({
+  sections = [],
+  onSectionClick,
+}: TableOfContentsSidebarProps) {
   return (
     <div
       style={{
@@ -43,7 +46,16 @@ export function TableOfContentsSidebar({ sections = [], onSectionClick }: TableO
           No sections available
         </p>
       ) : (
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <ul
+          style={{
+            listStyle: 'none',
+            padding: 0,
+            margin: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '16px',
+          }}
+        >
           {sections.map((section) => (
             <li key={section.id}>
               <button
@@ -65,7 +77,16 @@ export function TableOfContentsSidebar({ sections = [], onSectionClick }: TableO
                 {section.title}
               </button>
               {section.subHeadings && section.subHeadings.length > 0 && (
-                <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 0 16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <ul
+                  style={{
+                    listStyle: 'none',
+                    padding: 0,
+                    margin: '8px 0 0 16px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                  }}
+                >
                   {section.subHeadings.map((sub) => (
                     <li key={sub.id}>
                       <button

@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
@@ -10,24 +10,22 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { fetchCategories as fetchWPCategories, WPCategory } from '@/services/wordpress';
 import { decodeHtmlEntities } from '@/lib/utils';
 
-const SectionsSidebar = dynamic(
-  () => import('@/components/sections-sidebar').then((mod) => mod.SectionsSidebar)
+const SectionsSidebar = dynamic(() =>
+  import('@/components/sections-sidebar').then((mod) => mod.SectionsSidebar)
 );
 
-const ArticleList = dynamic(
-  () => import('@/components/article-list').then((mod) => mod.ArticleList)
+const ArticleList = dynamic(() =>
+  import('@/components/article-list').then((mod) => mod.ArticleList)
 );
 
-const Footer = dynamic(
-  () => import('@/components/footer').then((mod) => mod.Footer)
-);
+const Footer = dynamic(() => import('@/components/footer').then((mod) => mod.Footer));
 
 function ContentsPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const categorySlug = searchParams.get('category');
-  
-  const [categoryTitle, setCategoryTitle] = useState<string>("");
+
+  const [categoryTitle, setCategoryTitle] = useState<string>('');
   const [categoryBanner, setCategoryBanner] = useState<string | null>(null);
   const [categoryAccentColor, setCategoryAccentColor] = useState<string | null>(null);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(categorySlug);
@@ -42,9 +40,9 @@ function ContentsPageContent() {
       try {
         const data = await fetchWPCategories();
         setCategories(data);
-        
+
         const subcategories = data.filter((cat) => cat.parent !== 0);
-        
+
         if (categorySlug) {
           // Find category matching the URL slug
           const matchingCategory = subcategories.find((cat) => cat.slug === categorySlug);
@@ -96,7 +94,7 @@ function ContentsPageContent() {
       <HeaderWithSearch />
 
       {/* Full page gradient background from below header to footer */}
-      <main 
+      <main
         className="flex-1"
         style={{
           background: 'linear-gradient(180deg, #EEECF0 0%, #FFFFFF 69%, #F3F3F3 100%)',
@@ -104,8 +102,8 @@ function ContentsPageContent() {
       >
         {/* Hero sits on top of gradient */}
         <div className="py-6">
-          <CategoryHeroSection 
-            title={categoryTitle || "Loading..."} 
+          <CategoryHeroSection
+            title={categoryTitle || 'Loading...'}
             backgroundImage={categoryBanner || undefined}
             accentColor={categoryAccentColor || undefined}
           />
@@ -115,9 +113,9 @@ function ContentsPageContent() {
         <div className="flex justify-center px-4">
           <div style={{ width: '1242px', maxWidth: '100%' }}>
             {/* Sort Bar - Full Width */}
-            <SortBar 
-              currentPage={currentPage} 
-              totalPages={totalPages} 
+            <SortBar
+              currentPage={currentPage}
+              totalPages={totalPages}
               onPageChange={setCurrentPage}
             />
 
@@ -125,7 +123,7 @@ function ContentsPageContent() {
             <div className="flex flex-col md:flex-row gap-6 md:gap-8" style={{ marginTop: '24px' }}>
               {/* Sections Sidebar */}
               <ErrorBoundary>
-                <SectionsSidebar 
+                <SectionsSidebar
                   selectedSlug={selectedSlug}
                   onSectionChange={handleSectionChange}
                 />
@@ -134,13 +132,13 @@ function ContentsPageContent() {
               {/* Article List Area */}
               <div className="flex-1">
                 <ErrorBoundary>
-                  <ArticleList 
-                  categoryId={selectedCategoryId}
-                  currentPage={currentPage}
-                  totalPages={totalPages}
-                  onPageChange={setCurrentPage}
-                  onTotalPagesChange={setTotalPages}
-                />
+                  <ArticleList
+                    categoryId={selectedCategoryId}
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    onPageChange={setCurrentPage}
+                    onTotalPagesChange={setTotalPages}
+                  />
                 </ErrorBoundary>
               </div>
             </div>
@@ -155,7 +153,9 @@ function ContentsPageContent() {
 
 export default function ContentsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+    <Suspense
+      fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}
+    >
       <ContentsPageContent />
     </Suspense>
   );

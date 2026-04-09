@@ -13,10 +13,14 @@ export function Header() {
     const getDaySuffix = (day: number): string => {
       if (day >= 11 && day <= 13) return 'th';
       switch (day % 10) {
-        case 1: return 'st';
-        case 2: return 'nd';
-        case 3: return 'rd';
-        default: return 'th';
+        case 1:
+          return 'st';
+        case 2:
+          return 'nd';
+        case 3:
+          return 'rd';
+        default:
+          return 'th';
       }
     };
 
@@ -26,11 +30,13 @@ export function Header() {
       const month = now.toLocaleDateString('en-US', { month: 'short' });
       const day = now.getDate();
       const daySuffix = getDaySuffix(day);
-      const time = now.toLocaleTimeString('en-US', {
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-      }).toLowerCase();
+      const time = now
+        .toLocaleTimeString('en-US', {
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+        })
+        .toLowerCase();
       setDateStr(`${weekday}, ${month} ${day}${daySuffix}`);
       setTimeStr(time);
     };
@@ -107,9 +113,7 @@ export function Header() {
             className="block w-6 h-0.5 transition-transform"
             style={{
               backgroundColor: '#24076D',
-              transform: isMobileMenuOpen
-                ? 'rotate(45deg) translateY(4px)'
-                : 'none',
+              transform: isMobileMenuOpen ? 'rotate(45deg) translateY(4px)' : 'none',
             }}
           />
           <span
@@ -123,9 +127,7 @@ export function Header() {
             className="block w-6 h-0.5 transition-transform"
             style={{
               backgroundColor: '#24076D',
-              transform: isMobileMenuOpen
-                ? 'rotate(-45deg) translateY(-4px)'
-                : 'none',
+              transform: isMobileMenuOpen ? 'rotate(-45deg) translateY(-4px)' : 'none',
             }}
           />
         </button>
@@ -133,9 +135,7 @@ export function Header() {
 
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div
-          className="md:hidden bg-white border-t border-gray-100 px-4 py-6"
-        >
+        <div className="md:hidden bg-white border-t border-gray-100 px-4 py-6">
           <nav className="flex flex-col gap-4">
             <Link
               href="/about"
@@ -164,10 +164,7 @@ export function Header() {
             >
               Contents
             </Link>
-            <div
-              className="text-center pt-2"
-              style={{ fontSize: '16px', color: '#3C0EC9' }}
-            >
+            <div className="text-center pt-2" style={{ fontSize: '16px', color: '#3C0EC9' }}>
               {dateStr} | {timeStr}
             </div>
           </nav>

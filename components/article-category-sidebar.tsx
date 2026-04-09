@@ -10,8 +10,8 @@ interface ArticleCategorySidebarProps {
   categoryId?: number | null;
 }
 
-export function ArticleCategorySidebar({ 
-  currentArticle = "",
+export function ArticleCategorySidebar({
+  currentArticle = '',
   categoryId = null,
 }: ArticleCategorySidebarProps) {
   const [articles, setArticles] = useState<{ title: string; slug: string }[]>([]);
@@ -30,12 +30,13 @@ export function ArticleCategorySidebar({
         }
 
         const postsData = await fetchPostsByCategory(categoryId!, 1, 50);
-        setArticles(postsData.map((p) => ({
-          title: decodeHtmlEntities(p.title.rendered),
-          slug: p.slug,
-        })));
-      } catch (error) {
-      }
+        setArticles(
+          postsData.map((p) => ({
+            title: decodeHtmlEntities(p.title.rendered),
+            slug: p.slug,
+          }))
+        );
+      } catch (error) {}
     }
 
     loadData();

@@ -1,9 +1,6 @@
 export function BrowseSectionsHeader() {
   return (
-    <section 
-      className="w-full relative"
-      style={{ height: '288px', background: '#FFFFFF' }}
-    >
+    <section className="w-full relative" style={{ height: '288px', background: '#FFFFFF' }}>
       {/* Blurred ellipse overlay */}
       <div
         style={{
@@ -14,24 +11,28 @@ export function BrowseSectionsHeader() {
           width: '1400px',
           height: '280px',
           borderRadius: '50%',
-          background: 'radial-gradient(ellipse at center, rgba(180, 185, 210, 0.85) 0%, rgba(200, 205, 225, 0.5) 40%, rgba(255,255,255,0) 70%)',
+          background:
+            'radial-gradient(ellipse at center, rgba(180, 185, 210, 0.85) 0%, rgba(200, 205, 225, 0.5) 40%, rgba(255,255,255,0) 70%)',
           pointerEvents: 'none',
           zIndex: 1,
         }}
       />
-      <div className="container mx-auto px-4 h-full flex flex-col items-center justify-center relative" style={{ zIndex: 2 }}>
-        <h2 
+      <div
+        className="container mx-auto px-4 h-full flex flex-col items-center justify-center relative"
+        style={{ zIndex: 2 }}
+      >
+        <h2
           className="text-center text-[36px] sm:text-[45px] lg:text-[55px]"
           style={{ color: '#24076D', fontWeight: 400, lineHeight: 1.2 }}
         >
           Browse By Sections
         </h2>
-        <p 
+        <p
           className="text-center max-w-2xl mt-4 text-[16px] sm:text-[19px] px-4"
           style={{ color: '#13043F', fontWeight: 400, lineHeight: 'normal' }}
         >
-          Explore key areas of primary care with clear, organised sections designed to
-          help you find the information you need quickly.
+          Explore key areas of primary care with clear, organised sections designed to help you find
+          the information you need quickly.
         </p>
       </div>
     </section>

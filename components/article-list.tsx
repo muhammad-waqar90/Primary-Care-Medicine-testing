@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useState, useEffect, useRef } from 'react';
 import { fetchPostsByCategory } from '@/services/wordpress';
@@ -7,6 +7,7 @@ import { decodeHtmlEntities, stripHtmlTags, formatDate } from '@/lib/utils';
 import { ARTICLES_PER_PAGE } from '@/constants';
 import { ArticleItem } from '@/components/article-item';
 import { Pagination } from '@/components/pagination';
+import { ArticleListSkeleton } from '@/components/skeletons';
 
 interface Article {
   id: number;
@@ -31,12 +32,8 @@ function transformPost(post: WPPost): Article {
 
   let extract = stripHtmlTags(decodeHtmlEntities(post.excerpt.rendered));
   if (!extract || extract.length === 0) {
-    const contentText = stripHtmlTags(
-      decodeHtmlEntities(post.content.rendered)
-    );
-    extract =
-      contentText.substring(0, 200) +
-      (contentText.length > 200 ? '...' : '');
+    const contentText = stripHtmlTags(decodeHtmlEntities(post.content.rendered));
+    extract = contentText.substring(0, 200) + (contentText.length > 200 ? '...' : '');
   }
 
   return {
@@ -62,10 +59,7 @@ export function ArticleList({
   const prevCategoryIdRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (
-      prevCategoryIdRef.current !== null &&
-      prevCategoryIdRef.current !== categoryId
-    ) {
+    if (prevCategoryIdRef.current !== null && prevCategoryIdRef.current !== categoryId) {
       onPageChange(1);
     }
     prevCategoryIdRef.current = categoryId;
@@ -82,11 +76,7 @@ export function ArticleList({
 
       setLoading(true);
       try {
-        const posts = await fetchPostsByCategory(
-          categoryId,
-          currentPage,
-          ARTICLES_PER_PAGE
-        );
+        const posts = await fetchPostsByCategory(categoryId, currentPage, ARTICLES_PER_PAGE);
         const transformedArticles = posts.map(transformPost);
         setArticles(transformedArticles);
 
@@ -122,21 +112,13 @@ export function ArticleList({
   };
 
   if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center py-12">
-        <p style={{ fontSize: '16px', color: '#13043F' }}>
-          Loading articles...
-        </p>
-      </div>
-    );
+    return <ArticleListSkeleton />;
   }
 
   if (articles.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12">
-        <p style={{ fontSize: '16px', color: '#13043F' }}>
-          No articles found for this category
-        </p>
+        <p style={{ fontSize: '16px', color: '#13043F' }}>No articles found for this category</p>
       </div>
     );
   }
@@ -156,11 +138,7 @@ export function ArticleList({
         />
       ))}
 
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={onPageChange}
-      />
+      <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={onPageChange} />
     </div>
   );
 }

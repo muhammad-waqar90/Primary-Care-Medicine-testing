@@ -5,6 +5,7 @@ import { CategoryCard } from '@/components/category-card';
 import { Category, transformCategory } from '@/types/category';
 import { fetchCategories as fetchWPCategories } from '@/services/wordpress';
 import { CLINICAL_PARENT_ID } from '@/constants';
+import { CategoryCardsSkeleton } from '@/components/skeletons';
 
 export function ClinicalSection() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -28,22 +29,19 @@ export function ClinicalSection() {
   }, []);
 
   return (
-    <section 
-      className="w-full bg-[#24076D]"
-      style={{ paddingBottom: '48px' }}
-    >
+    <section className="w-full bg-[#24076D]" style={{ paddingBottom: '48px' }}>
       <div className="mx-auto px-4" style={{ maxWidth: '1392px' }}>
-        <h2 
+        <h2
           className="text-center pt-8 sm:pt-12 pb-6 sm:pb-8 text-[36px] sm:text-[45px] lg:text-[55px]"
           style={{ color: '#FFFFFF' }}
         >
           Clinical
         </h2>
-        
+
         {loading ? (
-          <div className="text-white text-center">Loading categories...</div>
+          <CategoryCardsSkeleton count={6} />
         ) : (
-          <div 
+          <div
             className="flex flex-wrap justify-center"
             style={{ gap: '20px', maxWidth: '1230px', margin: '0 auto' }}
           >

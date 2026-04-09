@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useState, useEffect } from 'react';
 import { fetchCategories as fetchWPCategories } from '@/services/wordpress';
@@ -16,10 +16,7 @@ interface SectionsSidebarProps {
   onSectionChange?: (slug: string, name: string) => void;
 }
 
-export function SectionsSidebar({ 
-  selectedSlug,
-  onSectionChange 
-}: SectionsSidebarProps) {
+export function SectionsSidebar({ selectedSlug, onSectionChange }: SectionsSidebarProps) {
   const [subcategories, setSubcategories] = useState<SubCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
@@ -38,7 +35,7 @@ export function SectionsSidebar({
             accentColor: cat.acf?.accent_colour || '#E85A24',
           }));
         setSubcategories(subs);
-        
+
         // Set first subcategory as active by default if none selected
         if (subs.length > 0 && !selectedSlug) {
           setActiveSlug(subs[0].slug);
@@ -68,7 +65,7 @@ export function SectionsSidebar({
   const getTextColor = (section: SubCategory) => {
     const isActive = section.slug === activeSlug;
     const isHovered = section.slug === hoveredSlug;
-    
+
     if (isActive || isHovered) {
       return section.accentColor;
     }

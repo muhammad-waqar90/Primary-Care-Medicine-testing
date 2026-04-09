@@ -28,11 +28,7 @@ function getPageNumbers(currentPage: number, totalPages: number): number[] {
   return pages;
 }
 
-export function Pagination({
-  currentPage,
-  totalPages,
-  onPageChange,
-}: PaginationProps) {
+export function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
   const goToPage = (page: number) => {
     if (page >= 1 && page <= totalPages) {
       onPageChange(page);
@@ -110,13 +106,11 @@ export function Pagination({
         style={{
           width: '180px',
           height: '46px',
-          backgroundColor:
-            currentPage === totalPages ? '#9CA3AF' : '#24076D',
+          backgroundColor: currentPage === totalPages ? '#9CA3AF' : '#24076D',
           borderRadius: '100px',
           fontSize: '16px',
           color: '#FFFFFF',
-          cursor:
-            currentPage === totalPages ? 'not-allowed' : 'pointer',
+          cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
         }}
       >
         Next Articles

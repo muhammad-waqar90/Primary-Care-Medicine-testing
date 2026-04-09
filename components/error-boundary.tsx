@@ -28,40 +28,42 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   render() {
     if (this.state.hasError) {
-      return this.props.fallback || (
-        <div
-          style={{
-            padding: '48px 24px',
-            textAlign: 'center',
-            minHeight: '200px',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <h2 style={{ fontSize: '24px', color: '#24076D', marginBottom: '12px' }}>
-            Something went wrong
-          </h2>
-          <p style={{ fontSize: '16px', color: '#13043F', marginBottom: '24px' }}>
-            We encountered an error loading this section. Please try refreshing the page.
-          </p>
-          <button
-            type="button"
-            onClick={() => this.setState({ hasError: false })}
+      return (
+        this.props.fallback || (
+          <div
             style={{
-              backgroundColor: '#6914FF',
-              color: '#FFFFFF',
-              fontSize: '16px',
-              fontWeight: 600,
-              padding: '10px 24px',
-              borderRadius: '100px',
-              cursor: 'pointer',
+              padding: '48px 24px',
+              textAlign: 'center',
+              minHeight: '200px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
             }}
           >
-            Try Again
-          </button>
-        </div>
+            <h2 style={{ fontSize: '24px', color: '#24076D', marginBottom: '12px' }}>
+              Something went wrong
+            </h2>
+            <p style={{ fontSize: '16px', color: '#13043F', marginBottom: '24px' }}>
+              We encountered an error loading this section. Please try refreshing the page.
+            </p>
+            <button
+              type="button"
+              onClick={() => this.setState({ hasError: false })}
+              style={{
+                backgroundColor: '#6914FF',
+                color: '#FFFFFF',
+                fontSize: '16px',
+                fontWeight: 600,
+                padding: '10px 24px',
+                borderRadius: '100px',
+                cursor: 'pointer',
+              }}
+            >
+              Try Again
+            </button>
+          </div>
+        )
       );
     }
 

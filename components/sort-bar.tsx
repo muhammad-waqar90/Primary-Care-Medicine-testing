@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useState } from 'react';
 import Image from 'next/image';
@@ -10,22 +10,16 @@ interface SortBarProps {
   onSortChange?: (sort: string) => void;
 }
 
-export function SortBar({ 
-  currentPage = 1, 
+export function SortBar({
+  currentPage = 1,
   totalPages = 5,
   onPageChange,
-  onSortChange 
+  onSortChange,
 }: SortBarProps) {
   const [sortBy, setSortBy] = useState('Relevance');
   const [isOpen, setIsOpen] = useState(false);
 
-  const sortOptions = [
-    'Relevance',
-    'Latest Articles',
-    'On Demand',
-    'Authors',
-    'Titles',
-  ];
+  const sortOptions = ['Relevance', 'Latest Articles', 'On Demand', 'Authors', 'Titles'];
 
   const handleSortChange = (option: string) => {
     setSortBy(option);
@@ -38,7 +32,7 @@ export function SortBar({
   };
 
   return (
-    <div 
+    <div
       className="flex items-center justify-between mx-auto"
       style={{
         maxWidth: '1242px',
@@ -69,6 +63,12 @@ export function SortBar({
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setIsOpen(false);
+              if (e.key === 'ArrowDown' && !isOpen) setIsOpen(true);
+            }}
+            aria-expanded={isOpen}
+            aria-haspopup="listbox"
             className="flex items-center justify-between bg-white"
             style={{
               width: '181px',
@@ -77,7 +77,6 @@ export function SortBar({
               border: '1px solid #E5E5E5',
               paddingLeft: '16px',
               paddingRight: '16px',
-              fontFamily: 'inherit',
               fontSize: '18px',
               color: '#3B3B47',
             }}
@@ -85,7 +84,7 @@ export function SortBar({
             <span>{sortBy}</span>
             <Image
               src="/images/icon-dropdown-arrow.png"
-              alt="Dropdown"
+              alt=""
               width={12}
               height={8}
               className="w-auto h-auto"
@@ -94,21 +93,30 @@ export function SortBar({
 
           {isOpen && (
             <div
+              role="listbox"
+              aria-label="Sort options"
               className="absolute top-full left-0 mt-1 bg-white shadow-lg z-10"
               style={{
                 width: '181px',
                 borderRadius: '8px',
                 border: '1px solid #E5E5E5',
               }}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') setIsOpen(false);
+              }}
             >
               {sortOptions.map((option) => (
                 <button
                   key={option}
                   type="button"
+                  role="option"
+                  aria-selected={option === sortBy}
                   onClick={() => handleSortChange(option)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') setIsOpen(false);
+                  }}
                   className="w-full text-left px-4 py-2 hover:bg-gray-50"
                   style={{
-                    fontFamily: 'inherit',
                     fontSize: '18px',
                     color: '#3B3B47',
                     fontWeight: option === sortBy ? 600 : 400,
@@ -123,7 +131,7 @@ export function SortBar({
       </div>
 
       {/* Right side - Pagination - only show if more than 1 page */}
-      {(
+      {
         <div className="hidden sm:flex items-center" style={{ gap: '24px' }}>
           {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
             // Show pages around current page
@@ -133,22 +141,24 @@ export function SortBar({
               start = Math.max(1, end - 4);
             }
             return start + i;
-          }).filter(page => page <= totalPages).map((page) => (
-            <button
-              key={page}
-              type="button"
-              onClick={() => handlePageChange(page)}
-              style={{
-                fontFamily: 'inherit',
-                fontSize: '18px',
-                fontWeight: page === currentPage ? 600 : 400,
-                color: '#13043F',
-                cursor: 'pointer',
-              }}
-            >
-              {page}
-            </button>
-          ))}
+          })
+            .filter((page) => page <= totalPages)
+            .map((page) => (
+              <button
+                key={page}
+                type="button"
+                onClick={() => handlePageChange(page)}
+                style={{
+                  fontFamily: 'inherit',
+                  fontSize: '18px',
+                  fontWeight: page === currentPage ? 600 : 400,
+                  color: '#13043F',
+                  cursor: 'pointer',
+                }}
+              >
+                {page}
+              </button>
+            ))}
           {currentPage < totalPages && (
             <button
               type="button"
@@ -165,7 +175,7 @@ export function SortBar({
             </button>
           )}
         </div>
-      )}
+      }
     </div>
   );
 }
