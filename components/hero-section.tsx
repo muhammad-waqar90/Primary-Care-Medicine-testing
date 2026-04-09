@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { Search } from 'lucide-react';
 
 export function HeroSection() {
@@ -22,7 +23,7 @@ export function HeroSection() {
 
   return (
     <section className="flex justify-center px-4 md:px-6">
-      <div 
+      <div
         className="relative overflow-hidden w-full"
         style={{
           maxWidth: '1392px',
@@ -30,21 +31,18 @@ export function HeroSection() {
         }}
       >
         {/* Background image */}
-        <img
+        <Image
           src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Banner-ZhK2kPEv1b5QDmqxieqnpXP8KuMipa.png"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full"
-          style={{ objectFit: 'cover', objectPosition: 'right center' }}
+          alt="Hero background"
+          fill
+          priority
+          className="object-cover object-right-center"
         />
-        
+
         {/* Content overlay */}
         <div className="relative z-10 h-full flex flex-col justify-center px-6 sm:px-8 md:px-12 lg:px-16 py-10 sm:py-12 md:py-16 lg:py-20">
           <div className="w-full md:w-2/3 lg:w-1/2">
-            <h1 
-              className="font-normal tracking-tight mb-6 sm:mb-8"
-              style={{ color: '#24076D' }}
-            >
+            <h1 className="font-normal tracking-tight mb-6 sm:mb-8" style={{ color: '#24076D' }}>
               <span className="block text-[36px] leading-[38px] sm:text-[50px] sm:leading-[52px] md:text-[60px] md:leading-[62px] lg:text-[75px] lg:leading-[70px]">
                 Trusted learning.
               </span>
@@ -54,9 +52,9 @@ export function HeroSection() {
             </h1>
 
             {/* Search bar */}
-            <div 
+            <div
               className="flex mb-6 sm:mb-8 bg-white shadow-lg"
-              style={{ 
+              style={{
                 maxWidth: '692px',
                 width: '100%',
                 height: '56px',
@@ -90,13 +88,12 @@ export function HeroSection() {
               </button>
             </div>
 
-            <p 
+            <p
               className="leading-relaxed font-normal text-[16px] sm:text-[19px]"
               style={{ color: '#13043F', maxWidth: '500px' }}
             >
-              Trusted knowledge for the Primary Care Workforce, providing training,
-              guidance and support for confident decision-making across every part
-              of your practice.
+              Trusted knowledge for the Primary Care Workforce, providing training, guidance and
+              support for confident decision-making across every part of your practice.
             </p>
           </div>
         </div>
