@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import styles from './get-in-touch-section.module.css';
 
 export function GetInTouchSection() {
   const [formData, setFormData] = useState({
@@ -70,31 +71,17 @@ export function GetInTouchSection() {
 
   return (
     <section className="w-full bg-white py-10 sm:py-16">
-      <div className="mx-auto px-4 flex items-center" style={{ maxWidth: '1392px' }}>
+      <div className={`mx-auto px-4 flex items-center ${styles.container}`}>
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between w-full gap-8 md:gap-12">
-          {/* Left Column - Text and Social Icons */}
           <div className="flex flex-col w-full md:w-auto" style={{ maxWidth: '500px' }}>
             <h2
-              className="text-[36px] sm:text-[45px] lg:text-[55px]"
-              style={{
-                fontSize: '55px',
-                color: '#24076D',
-                lineHeight: 1.2,
-                marginBottom: '24px',
-              }}
+              className={`text-[36px] sm:text-[45px] lg:text-[55px] ${styles.title}`}
+              style={{ lineHeight: 1.2, marginBottom: '24px' }}
             >
               Get in Touch
             </h2>
 
-            <p
-              className="font-sans"
-              style={{
-                fontSize: '19px',
-                color: '#13043F',
-                lineHeight: 1.6,
-                marginBottom: '32px',
-              }}
-            >
+            <p className={styles.description}>
               Have a question or need support? Our team is here to help you navigate our resources
               and ensure you have everything you need to thrive in your role.
             </p>
@@ -142,24 +129,8 @@ export function GetInTouchSection() {
           </div>
 
           {/* Right Column - Contact Form Card */}
-          <div
-            className="bg-white rounded-[20px] w-full md:w-auto"
-            style={{
-              maxWidth: '610px',
-              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
-              border: '1px solid rgba(0, 0, 0, 0.05)',
-              padding: '24px',
-            }}
-          >
-            <h3
-              className="text-[24px] sm:text-[30px]"
-              style={{
-                color: '#24076D',
-                marginBottom: '40px',
-              }}
-            >
-              Contact Us
-            </h3>
+          <div className={`w-full md:w-auto ${styles.formCard}`}>
+            <h3 className={`text-[24px] sm:text-[30px] ${styles.formTitle}`}>Contact Us</h3>
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-8" noValidate>
               {/* Honeypot — hidden from users, catches bots */}
@@ -186,19 +157,9 @@ export function GetInTouchSection() {
                   minLength={2}
                   aria-label="Full Name"
                   aria-invalid={!!errors.fullName}
-                  className="w-full bg-transparent font-sans outline-none"
-                  style={{
-                    fontSize: '19px',
-                    color: '#13043F',
-                    borderBottom: errors.fullName ? '2px solid #E46159' : '1px solid #13043F',
-                    paddingBottom: '12px',
-                  }}
+                  className={`w-full bg-transparent outline-none ${styles.formInput} ${errors.fullName ? styles.inputError : styles.inputDefault}`}
                 />
-                {errors.fullName && (
-                  <p style={{ color: '#E46159', fontSize: '13px', marginTop: '4px' }}>
-                    {errors.fullName}
-                  </p>
-                )}
+                {errors.fullName && <p className={styles.errorText}>{errors.fullName}</p>}
               </div>
 
               {/* Email Field */}
@@ -212,19 +173,9 @@ export function GetInTouchSection() {
                   required
                   aria-label="Email"
                   aria-invalid={!!errors.email}
-                  className="w-full bg-transparent font-sans outline-none"
-                  style={{
-                    fontSize: '19px',
-                    color: '#13043F',
-                    borderBottom: errors.email ? '2px solid #E46159' : '1px solid #13043F',
-                    paddingBottom: '12px',
-                  }}
+                  className={`w-full bg-transparent outline-none ${styles.formInput} ${errors.email ? styles.inputError : styles.inputDefault}`}
                 />
-                {errors.email && (
-                  <p style={{ color: '#E46159', fontSize: '13px', marginTop: '4px' }}>
-                    {errors.email}
-                  </p>
-                )}
+                {errors.email && <p className={styles.errorText}>{errors.email}</p>}
               </div>
 
               {/* Message Field */}
@@ -239,26 +190,14 @@ export function GetInTouchSection() {
                   rows={4}
                   aria-label="Message"
                   aria-invalid={!!errors.message}
-                  className="w-full bg-transparent font-sans outline-none resize-none"
-                  style={{
-                    fontSize: '19px',
-                    color: '#13043F',
-                    borderBottom: errors.message ? '2px solid #E46159' : '1px solid #13043F',
-                    paddingBottom: '12px',
-                  }}
+                  className={`w-full bg-transparent outline-none resize-none ${styles.formInput} ${errors.message ? styles.inputError : styles.inputDefault}`}
                 />
-                {errors.message && (
-                  <p style={{ color: '#E46159', fontSize: '13px', marginTop: '4px' }}>
-                    {errors.message}
-                  </p>
-                )}
+                {errors.message && <p className={styles.errorText}>{errors.message}</p>}
               </div>
 
               {/* Success Message */}
               {submitStatus === 'success' && (
-                <p style={{ color: '#00AF9A', fontSize: '16px', fontWeight: 600 }}>
-                  Thank you! Your message has been sent.
-                </p>
+                <p className={styles.successText}>Thank you! Your message has been sent.</p>
               )}
 
               {/* Send Message Button */}
@@ -266,15 +205,7 @@ export function GetInTouchSection() {
                 <button
                   type="submit"
                   disabled={submitStatus === 'submitting'}
-                  className="text-white font-sans flex items-center justify-center"
-                  style={{
-                    backgroundColor: submitStatus === 'submitting' ? '#9CA3AF' : '#6914FF',
-                    fontSize: '19px',
-                    fontWeight: 600,
-                    width: '187px',
-                    height: '44px',
-                    borderRadius: '200px',
-                  }}
+                  className={`text-white flex items-center justify-center ${styles.submitButton} ${submitStatus === 'submitting' ? styles.submitButtonDisabled : styles.submitButtonActive}`}
                 >
                   Send Message
                 </button>

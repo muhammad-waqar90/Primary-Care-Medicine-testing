@@ -1,6 +1,7 @@
 'use client';
 
 import { Component, ReactNode } from 'react';
+import styles from './error-boundary.module.css';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -31,34 +32,16 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         this.props.fallback || (
           <div
-            style={{
-              padding: '48px 24px',
-              textAlign: 'center',
-              minHeight: '200px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
+            className={`flex flex-col items-center justify-center min-h-[200px] py-12 ${styles.container}`}
           >
-            <h2 style={{ fontSize: '24px', color: '#24076D', marginBottom: '12px' }}>
-              Something went wrong
-            </h2>
-            <p style={{ fontSize: '16px', color: '#13043F', marginBottom: '24px' }}>
+            <h2 className={styles.title}>Something went wrong</h2>
+            <p className={styles.message}>
               We encountered an error loading this section. Please try refreshing the page.
             </p>
             <button
               type="button"
               onClick={() => this.setState({ hasError: false })}
-              style={{
-                backgroundColor: '#6914FF',
-                color: '#FFFFFF',
-                fontSize: '16px',
-                fontWeight: 600,
-                padding: '10px 24px',
-                borderRadius: '100px',
-                cursor: 'pointer',
-              }}
+              className={`text-white cursor-pointer ${styles.retryButton}`}
             >
               Try Again
             </button>

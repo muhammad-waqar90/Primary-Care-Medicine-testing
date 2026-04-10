@@ -1,0 +1,45 @@
+.container {
+  max-width: 1392px;
+  width: 100%;
+}
+
+.title {
+  font-weight: 400;
+  color: #24076d;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #13043f;
+  margin-bottom: 40px;
+}
+
+.resultItem {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.resultTitle {
+  font-size: 19px;
+  font-weight: 600;
+  color: #24076d;
+  line-height: 1.4;
+}
+
+.resultExcerpt {
+  font-size: 14px;
+  color: #13043f;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+.resultDate {
+  font-size: 13px;
+  color: #8d8d9e;
+  margin-top: 4px;
+}
+
+.emptyState {
+  font-size: 16px;
+  color: #13043f;
+}

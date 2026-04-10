@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import styles from './newsletter-section.module.css';
 
 export function NewsletterSection() {
   const [email, setEmail] = useState('');
@@ -36,21 +37,14 @@ export function NewsletterSection() {
 
   return (
     <section
-      className="w-full"
-      style={{
-        minHeight: '232px',
-        backgroundImage: "url('/images/newsletter-bg.png')",
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
+      className={`w-full ${styles.section}`}
+      style={{ backgroundImage: "url('/images/newsletter-bg.png')" }}
     >
       <div
-        className="mx-auto px-4 py-8 sm:py-0 h-full flex flex-col justify-center"
-        style={{ maxWidth: '1392px', minHeight: '232px' }}
+        className={`mx-auto px-4 py-8 sm:py-0 h-full flex flex-col justify-center ${styles.container}`}
       >
         <h2
-          className="text-white mb-4 sm:mb-6 text-[22px] sm:text-[26px] lg:text-[30px]"
-          style={{ fontWeight: 400 }}
+          className={`text-white mb-4 sm:mb-6 text-[22px] sm:text-[26px] lg:text-[30px] ${styles.title}`}
         >
           Never miss an update, subscribe to our newsletter.
         </h2>
@@ -60,7 +54,6 @@ export function NewsletterSection() {
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6"
           noValidate
         >
-          {/* Honeypot */}
           <input
             type="text"
             name="website"
@@ -83,37 +76,17 @@ export function NewsletterSection() {
               required
               aria-label="Email address"
               aria-invalid={!!error}
-              className="bg-transparent text-white placeholder-white/80 outline-none border-b border-white pb-2"
-              style={{
-                fontFamily: 'inherit',
-                fontSize: '19px',
-                fontWeight: 400,
-                maxWidth: '400px',
-                width: '100%',
-              }}
+              className={`bg-transparent text-white placeholder-white/80 outline-none border-b border-white pb-2 ${styles.emailInput}`}
             />
-            {error && (
-              <p style={{ color: '#EFBC4B', fontSize: '13px', marginTop: '4px' }}>{error}</p>
-            )}
+            {error && <p className={styles.errorText}>{error}</p>}
             {submitStatus === 'success' && (
-              <p style={{ color: '#00AF9A', fontSize: '13px', marginTop: '4px' }}>
-                Subscribed successfully!
-              </p>
+              <p className={styles.successText}>Subscribed successfully!</p>
             )}
           </div>
           <button
             type="submit"
             disabled={submitStatus === 'submitting'}
-            className="text-white flex items-center justify-center shrink-0"
-            style={{
-              backgroundColor: submitStatus === 'submitting' ? '#9CA3AF' : '#6914FF',
-              fontFamily: 'inherit',
-              fontSize: '19px',
-              fontWeight: 600,
-              width: '121px',
-              height: '44px',
-              borderRadius: '200px',
-            }}
+            className={`text-white flex items-center justify-center shrink-0 ${styles.submitButton} ${submitStatus === 'submitting' ? styles.submitButtonDisabled : ''}`}
           >
             Subscribe
           </button>

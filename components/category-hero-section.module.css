@@ -1,0 +1,15 @@
+.hero {
+  max-width: 1392px;
+  min-height: 200px;
+  border-radius: 20px;
+  margin: 0 auto;
+}
+
+.overlay {
+  z-index: 2;
+}
+
+.title {
+  font-weight: 400;
+  color: #24076d;
+}

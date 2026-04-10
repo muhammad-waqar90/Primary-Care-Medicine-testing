@@ -1,0 +1,76 @@
+.container {
+  max-width: 1392px;
+}
+
+.title {
+  color: #24076d;
+  font-weight: 400;
+}
+
+.description {
+  font-size: 19px;
+  color: #13043f;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.socialIcon {
+  width: 40px;
+  height: 40px;
+}
+
+.formCard {
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 24px;
+  max-width: 610px;
+}
+
+.formTitle {
+  color: #24076d;
+  margin-bottom: 40px;
+}
+
+.formInput {
+  font-size: 19px;
+  color: #13043f;
+  padding-bottom: 12px;
+}
+
+.inputDefault {
+  border-bottom: 1px solid #13043f;
+}
+
+.inputError {
+  border-bottom: 2px solid #e46159;
+}
+
+.errorText {
+  color: #e46159;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.successText {
+  color: #00af9a;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.submitButton {
+  font-size: 19px;
+  font-weight: 600;
+  width: 187px;
+  height: 44px;
+  border-radius: 200px;
+}
+
+.submitButtonActive {
+  background-color: #6914ff;
+}
+
+.submitButtonDisabled {
+  background-color: #9ca3af;
+}

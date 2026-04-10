@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import styles from './footer.module.css';
 
 export function Footer() {
   return (
     <footer className="w-full bg-[#24076D]">
       <div
-        className="mx-auto px-4 py-8 md:py-0 flex flex-col md:flex-row items-center md:justify-between gap-6 md:gap-0"
-        style={{ maxWidth: '1392px', minHeight: '224px' }}
+        className={`mx-auto px-4 py-8 md:py-0 flex flex-col md:flex-row items-center md:justify-between gap-6 md:gap-0 ${styles.container}`}
       >
         {/* Logo */}
         <div className="flex-shrink-0">

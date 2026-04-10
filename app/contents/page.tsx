@@ -9,6 +9,7 @@ import { SortBar } from '@/components/sort-bar';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { fetchCategories as fetchWPCategories, WPCategory } from '@/services/wordpress';
 import { decodeHtmlEntities } from '@/lib/utils';
+import pageStyles from './contents.module.css';
 
 const SectionsSidebar = dynamic(() =>
   import('@/components/sections-sidebar').then((mod) => mod.SectionsSidebar)
@@ -94,13 +95,7 @@ function ContentsPageContent() {
       <HeaderWithSearch />
 
       {/* Full page gradient background from below header to footer */}
-      <main
-        className="flex-1"
-        style={{
-          background: 'linear-gradient(180deg, #EEECF0 0%, #FFFFFF 69%, #F3F3F3 100%)',
-        }}
-      >
-        {/* Hero sits on top of gradient */}
+      <main className={`flex-1 ${pageStyles.main}`}>
         <div className="py-6">
           <CategoryHeroSection
             title={categoryTitle || 'Loading...'}
@@ -109,18 +104,15 @@ function ContentsPageContent() {
           />
         </div>
 
-        {/* Content Area - transparent, shows gradient behind */}
         <div className="flex justify-center px-4">
-          <div style={{ width: '1242px', maxWidth: '100%' }}>
-            {/* Sort Bar - Full Width */}
+          <div className={pageStyles.contentArea}>
             <SortBar
               currentPage={currentPage}
               totalPages={totalPages}
               onPageChange={setCurrentPage}
             />
 
-            {/* Two Column Layout - stacks on mobile */}
-            <div className="flex flex-col md:flex-row gap-6 md:gap-8" style={{ marginTop: '24px' }}>
+            <div className={`flex flex-col md:flex-row gap-6 md:gap-8 ${pageStyles.columns}`}>
               {/* Sections Sidebar */}
               <ErrorBoundary>
                 <SectionsSidebar

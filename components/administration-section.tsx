@@ -6,6 +6,7 @@ import { Category, transformCategory } from '@/types/category';
 import { fetchCategories as fetchWPCategories } from '@/services/wordpress';
 import { ADMINISTRATION_PARENT_ID } from '@/constants';
 import { CategoryCardsSkeleton } from '@/components/skeletons';
+import sectionStyles from './administration-section.module.css';
 
 export function AdministrationSection() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -29,11 +30,10 @@ export function AdministrationSection() {
   }, []);
 
   return (
-    <section className="w-full bg-white" style={{ paddingBottom: '48px' }}>
-      <div className="mx-auto px-4" style={{ maxWidth: '1392px' }}>
+    <section className={`w-full bg-white ${sectionStyles.section}`}>
+      <div className={`mx-auto px-4 ${sectionStyles.container}`}>
         <h2
-          className="text-center pt-8 sm:pt-12 pb-6 sm:pb-8 text-[36px] sm:text-[45px] lg:text-[55px]"
-          style={{ color: '#2F0B9E' }}
+          className={`text-center pt-8 sm:pt-12 pb-6 sm:pb-8 text-[36px] sm:text-[45px] lg:text-[55px] ${sectionStyles.title}`}
         >
           Administration
         </h2>
@@ -41,10 +41,7 @@ export function AdministrationSection() {
         {loading ? (
           <CategoryCardsSkeleton count={4} />
         ) : (
-          <div
-            className="flex flex-wrap justify-center"
-            style={{ gap: '20px', maxWidth: '1320px', margin: '0 auto' }}
-          >
+          <div className={`flex flex-wrap justify-center ${sectionStyles.grid}`}>
             {categories.map((category) => (
               <CategoryCard
                 key={category.id}

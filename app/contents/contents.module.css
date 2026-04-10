@@ -1,0 +1,12 @@
+.main {
+  background: linear-gradient(180deg, #eeecf0 0%, #ffffff 69%, #f3f3f3 100%);
+}
+
+.contentArea {
+  width: 1242px;
+  max-width: 100%;
+}
+
+.columns {
+  margin-top: 24px;
+}

@@ -1,0 +1,17 @@
+.section {
+  padding-bottom: 48px;
+}
+
+.container {
+  max-width: 1392px;
+}
+
+.title {
+  color: #ffffff;
+}
+
+.grid {
+  gap: 20px;
+  max-width: 1230px;
+  margin: 0 auto;
+}

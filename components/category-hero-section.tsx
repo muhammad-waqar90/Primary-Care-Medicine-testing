@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import heroStyles from './category-hero-section.module.css';
 
 interface CategoryHeroSectionProps {
   title: string;
@@ -58,16 +59,9 @@ export function CategoryHeroSection({
     <section className="w-full">
       <div className="container mx-auto px-6">
         <div
-          className="relative w-full overflow-hidden"
-          style={{
-            maxWidth: '1392px',
-            minHeight: '200px',
-            borderRadius: '20px',
-            margin: '0 auto',
-            backgroundColor: hasImage ? 'transparent' : '#F5F5F5',
-          }}
+          className={`relative w-full overflow-hidden ${heroStyles.hero}`}
+          style={{ backgroundColor: hasImage ? 'transparent' : '#F5F5F5' }}
         >
-          {/* Background Image - only render if image exists */}
           {hasImage && (
             <Image
               src={backgroundImage}
@@ -78,15 +72,12 @@ export function CategoryHeroSection({
             />
           )}
 
-          {/* Decorative Wave Shape - positioned above image, below text */}
           <HeroWaveDecoration color={accentColor} />
 
-          {/* Content Overlay */}
-          <div className="absolute inset-0 flex items-center" style={{ zIndex: 2 }}>
+          <div className={`absolute inset-0 flex items-center ${heroStyles.overlay}`}>
             <div className="px-6 sm:px-12 md:pl-[180px] max-w-full md:max-w-[70%]">
               <h1
-                className="text-[32px] leading-[34px] sm:text-[50px] sm:leading-[52px] lg:text-[75px] lg:leading-[70px]"
-                style={{ fontWeight: 400, color: '#24076D' }}
+                className={`text-[32px] leading-[34px] sm:text-[50px] sm:leading-[52px] lg:text-[75px] lg:leading-[70px] ${heroStyles.title}`}
               >
                 {title}
               </h1>
