@@ -24,8 +24,10 @@
   border-radius: 20px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   border: 1px solid rgba(0, 0, 0, 0.05);
-  padding: 24px;
-  max-width: 610px;
+  padding: 40px 48px;
+  max-width: 720px;
+  min-width: 0;
+  flex: 1 1 720px;
 }
 
 .formTitle {
