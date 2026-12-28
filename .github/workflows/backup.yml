@@ -1,0 +1,34 @@
+name: Daily repo snapshot to S3
+on:
+  schedule:
+    - cron: '0 2 * * *'     # every day at 02:00 UTC
+  workflow_dispatch:         # adds a "Run workflow" button for testing
+
+permissions:
+  id-token: write            # needed to get the temporary AWS access
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0     # fetch all branches
+      - uses: aws-actions/configure-aws-credentials@v3
+        with:
+          role-to-assume: arn:aws:iam::866724257161:role/github-backup-role
+          aws-region: us-east-1
+      - name: Build one zip with all branches and upload
+        run: |
+          TS=$(date -u +%Y-%m-%dT%H-%M-%SZ)
+          REPO=${{ github.event.repository.name }}
+          mkdir stage
+          for ref in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin | grep -v '^origin/HEAD$'); do
+            name=${ref#origin/}
+            dir="stage/${name//\//__}"
+            mkdir -p "$dir"
+            git archive "$ref" | tar -x -C "$dir"
+          done
+          (cd stage && zip -r -q "../${REPO}_${TS}.zip" .)
+          aws s3 cp "${REPO}_${TS}.zip" "s3://github-repo-bkp/${REPO}/${REPO}_${TS}.zip"
