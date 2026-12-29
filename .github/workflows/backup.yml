@@ -1,7 +1,7 @@
 name: Daily repo snapshot to S3
 on:
   schedule:
-    - cron: '0 2 * * *'     # every day at 02:00 UTC
+    - cron: '0 18 * * 1-5'   # 18:00 UTC = 11:00 PM Pakistan time (UTC+5), Mon-Fri
   workflow_dispatch:         # adds a "Run workflow" button for testing
 
 permissions:
